@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蝴蝶首富 · 万倍之约 | 振翅之间 改写财富</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #050403;
+      --bg-dark: #0d0a06;
+      --bg-card: rgba(20, 15, 8, 0.78);
+      --gold-light: #fff2b2;
+      --gold-main: #e6b94c;
+      --gold-deep: #9e731c;
+      --gold-glow: rgba(230, 185, 76, 0.35);
+      --border-gold: rgba(230, 185, 76, 0.32);
+      --text-main: #f6ecd2;
+      --text-muted: #b7a57c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      font-family: 'Noto Sans SC', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* 动态金库背景粒子 */
+    #goldCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 金库氛围背景 */
+    .vault-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 160, 42, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 60%, rgba(184, 134, 11, 0.12), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(212, 160, 42, 0.1), transparent 40%),
+        linear-gradient(180deg, #070503 0%, #0c0905 50%, #050403 100%);
+      pointer-events: none;
+    }
+
+    /* 金库大门纹理网格 */
+    .vault-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(230, 185, 76, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(230, 185, 76, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
+    }
+
+    /* 顶部导航 */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(6, 4, 2, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-gold);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3b0 0%, #e6b94c 45%, #6e4f10 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px var(--gold-glow), inset 0 0 8px rgba(255,255,255,0.6);
+      border: 1.5px solid #fff3b0;
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: #1a1205;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #fff3b0, #e6b94c, #fff3b0);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShine 4s linear infinite;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      transition: color 0.25s, text-shadow 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+      text-shadow: 0 0 10px var(--gold-main);
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+      color: #140e03;
+      background: linear-gradient(135deg, #fff3b0 0%, #e6b94c 45%, #b8871e 100%);
+      border: 1px solid #fff6cc;
+      box-shadow: 0 4px 20px rgba(230, 185, 76, 0.35), inset 0 1px 0 rgba(255,255,255,0.7);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(230, 185, 76, 0.6), inset 0 1px 0 rgba(255,255,255,0.9);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+      color: var(--gold-light);
+      background: rgba(230, 185, 76, 0.07);
+      border: 1px solid rgba(230, 185, 76, 0.45);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: rgba(230, 185, 76, 0.18);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 20px rgba(230, 185, 76, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* 主容器 */
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* HERO 金库主视觉区 */
+    .hero {
+      min-height: 100vh;
+      padding: 130px 20px 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-vault-frame {
+      max-width: 1200px;
+      width: 100%;
+      position: relative;
+      border-radius: 24px;
+      padding: 44px 36px;
+      background: linear-gradient(145deg, rgba(24, 18, 9, 0.88), rgba(9, 7, 4, 0.92));
+      border: 1.5px solid rgba(230, 185, 76, 0.45);
+      box-shadow:
+        0 0 60px rgba(0, 0, 0, 0.9),
+        0 0 35px rgba(230, 185, 76, 0.12),
+        inset 0 0 40px rgba(230, 185, 76, 0.06);
+      overflow: hidden;
+    }
+
+    /* 金库铆钉四角 */
+    .rivet {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff6cc, #d4a22a 55%, #5c3f08 100%);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.8), 0 0 8px rgba(230,185,76,0.5);
+      z-index: 5;
+    }
+    .rivet.tl { top: 16px; left: 16px; }
+    .rivet.tr { top: 16px; right: 16px; }
+    .rivet.bl { bottom: 16px; left: 16px; }
+    .rivet.br { bottom: 16px; right: 16px; }
+
+    /* 旋转金库齿轮环 */
+    .vault-ring {
+      position: absolute;
+      top: -180px;
+      right: -180px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      border: 2px dashed rgba(230, 185, 76, 0.22);
+      animation: spinSlow 50s linear infinite;
+      pointer-events: none;
+    }
+
+    .vault-ring::before {
+      content: "";
+      position: absolute;
+      inset: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(230, 185, 76, 0.16);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .vault-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(230, 185, 76, 0.12);
+      border: 1px solid rgba(230, 185, 76, 0.45);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 15px rgba(230, 185, 76, 0.15);
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: 4px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff0b3 30%, #e6b94c 68%, #a47416 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 20px rgba(230, 185, 76, 0.32));
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+      color: var(--gold-main);
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      text-shadow: 0 0 18px rgba(230, 185, 76, 0.35);
+    }
+
+    .hero-quote {
+      font-size: 1.08rem;
+      color: var(--text-main);
+      border-left: 3px solid var(--gold-main);
+      padding-left: 16px;
+      margin-bottom: 24px;
+      line-height: 1.8;
+    }
+
+    .hero-quote strong {
+      color: var(--gold-light);
+    }
+
+    /* 合约地址盒 */
+    .contract-box {
+      background: rgba(6, 4, 2, 0.85);
+      border: 1px solid rgba(230, 185, 76, 0.4);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      box-shadow: inset 0 0 15px rgba(230, 185, 76, 0.08);
+    }
+
+    .contract-info {
+      overflow: hidden;
+    }
+
+    .contract-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .contract-addr {
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: rgba(230, 185, 76, 0.16);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-light);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-weight: 600;
+    }
+
+    .copy-btn:hover {
+      background: var(--gold-main);
+      color: #120c02;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* 右侧金库蝴蝶海报视窗 */
+    .vault-poster-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .vault-door-outer {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1 / 1.08;
+      border-radius: 20px;
+      padding: 14px;
+      background: conic-gradient(from 0deg, #6b4c12, #f7d774, #8f6515, #fff3b0, #7a5614, #e6b94c, #6b4c12);
+      box-shadow:
+        0 0 45px rgba(230, 185, 76, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.9);
+      animation: pulseGold 4s ease-in-out infinite;
+    }
+
+    .vault-door-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: #0a0703;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid #2b1e08;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vault-door-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 如果图片未加载则显示精致SVG金库蝴蝶 */
+    .poster-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 225, 120, 0.35), transparent 55%),
+        linear-gradient(180deg, #1c1306 0%, #090602 100%);
+    }
+
+    .poster-fallback svg {
+      width: 170px;
+      height: 170px;
+      filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.75));
+      margin-bottom: 12px;
+    }
+
+    .fallback-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: 3px;
+    }
+
+    .fallback-sub {
+      font-size: 0.8rem;
+      color: var(--gold-main);
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    /* 核心数据横幅 */
+    .stats-bar {
+      max-width: 1200px;
+      margin: -25px auto 0;
+      position: relative;
+      z-index: 10;
+      padding: 0 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(28, 20, 9, 0.95), rgba(12, 9, 4, 0.95));
+      border: 1px solid rgba(230, 185, 76, 0.4);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 8px;
+      border-right: 1px solid rgba(230, 185, 76, 0.15);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-family: 'Cinzel', 'Noto Serif SC', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(180deg, #fff6cc, #e6b94c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* 通用区块 */
+    section {
+      padding: 90px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 54px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      color: var(--gold-main);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding: 4px 14px;
+      border: 1px solid rgba(230, 185, 76, 0.35);
+      border-radius: 999px;
+      background: rgba(230, 185, 76, 0.08);
+    }
+
+    .section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #fff3b0, #e6b94c, #fff3b0);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShine 5s linear infinite;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* 机制卡片 */
+    .mechanism-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .gold-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(28, 21, 10, 0.85), rgba(10, 7, 3, 0.92));
+      border: 1px solid rgba(230, 185, 76, 0.3);
+      border-radius: 16px;
+      padding: 32px 26px;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+    }
+
+    .gold-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 243, 176, 0.08), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.6s;
+    }
+
+    .gold-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-main);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8), 0 0 25px rgba(230, 185, 76, 0.18);
+    }
+
+    .gold-card:hover::before {
+      left: 140%;
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255, 243, 176, 0.22), rgba(184, 135, 30, 0.15));
+      border: 1px solid rgba(230, 185, 76, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: var(--gold-light);
+      box-shadow: inset 0 0 12px rgba(230, 185, 76, 0.2);
+    }
+
+    .gold-card h3 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.28rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .gold-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    .highlight-num {
+      color: var(--gold-main);
+      font-weight: 700;
+    }
+
+    /* 分红环形图解 */
+    .split-visual {
+      margin-top: 40px;
+      background: linear-gradient(135deg, rgba(24, 18, 8, 0.85), rgba(8, 6, 3, 0.92));
+      border: 1px solid rgba(230, 185, 76, 0.32);
+      border-radius: 18px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .donut-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .donut-ring {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: conic-gradient(#ffd966 0% 90%, #b56c1b 90% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 35px rgba(230, 185, 76, 0.35);
+      position: relative;
+    }
+
+    .donut-inner {
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      background: #0b0804;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(230, 185, 76, 0.4);
+    }
+
+    .donut-inner span:first-child {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .donut-inner span:last-child {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .split-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .split-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: rgba(230, 185, 76, 0.06);
+      border: 1px solid rgba(230, 185, 76, 0.2);
+    }
+
+    .split-item strong {
+      color: var(--gold-light);
+      font-size: 1rem;
+    }
+
+    .split-item span {
+      color: var(--gold-main);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* 社区背景背书 */
+    .backing-box {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(230, 185, 76, 0.18), transparent 50%),
+        linear-gradient(135deg, rgba(26, 19, 9, 0.9), rgba(9, 6, 2, 0.95));
+      border: 1px solid rgba(230, 185, 76, 0.4);
+      border-radius: 20px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    }
+
+    .backing-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .backing-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .gold-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-main);
+      box-shadow: 0 0 10px var(--gold-main);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .gold-vault-display {
+      text-align: center;
+      padding: 28px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px dashed rgba(230, 185, 76, 0.45);
+    }
+
+    .big-7500 {
+      font-family: 'Cinzel', serif;
+      font-size: 3.4rem;
+      font-weight: 900;
+      background: linear-gradient(180deg, #fff7d6, #e6b94c, #9c6f14);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      filter: drop-shadow(0 0 18px rgba(230, 185, 76, 0.4));
+    }
+
+    /* 社区矩阵 */
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .comm-card {
+      background: linear-gradient(150deg, rgba(25, 18, 8, 0.85), rgba(9, 6, 3, 0.92));
+      border: 1px solid rgba(230, 185, 76, 0.28);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.25s;
+    }
+
+    .comm-card:hover {
+      border-color: var(--gold-main);
+      box-shadow: 0 8px 25px rgba(230, 185, 76, 0.15);
+      transform: translateY(-3px);
+    }
+
+    .comm-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .comm-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(230, 185, 76, 0.15);
+      border: 1px solid rgba(230, 185, 76, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+    }
+
+    .comm-title {
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 1rem;
+    }
+
+    .comm-val {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(230, 185, 76, 0.14);
+      font-family: monospace;
+    }
+
+    /* 页脚免责声明 */
+    footer {
+      border-top: 1px solid rgba(230, 185, 76, 0.22);
+      background: rgba(4, 3, 2, 0.92);
+      padding: 44px 20px 36px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--gold-main);
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .disclaimer {
+      max-width: 820px;
+      margin: 18px auto 0;
+      font-size: 0.78rem;
+      color: #7e7052;
+      line-height: 1.7;
+    }
+
+    /* 提示 Toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: linear-gradient(135deg, #fff3b0, #e6b94c);
+      color: #140d02;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 动画 */
+    @keyframes goldShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 40px rgba(230, 185, 76, 0.32), 0 20px 50px rgba(0, 0, 0, 0.9); }
+      50% { box-shadow: 0 0 65px rgba(230, 185, 76, 0.55), 0 20px 50px rgba(0, 0, 0, 0.9); }
+    }
+
+    /* 响应式 */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .split-visual,
+      .backing-box {
+        grid-template-columns: 1fr;
+      }
+      .mechanism-grid,
+      .community-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-item:nth-child(2) {
+        border-right: none;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-vault-frame {
+        padding: 26px 18px;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .stat-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(230, 185, 76, 0.15);
+        padding-bottom: 14px;
+      }
+      .stat-item:last-child {
+        border-bottom: none;
+      }
+      .contract-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .copy-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 背景与粒子 -->
+  <div class="vault-bg"></div>
+  <canvas id="goldCanvas"></canvas>
+
+  <!-- 顶部导航 -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <!-- 蝴蝶徽章 SVG -->
+          <svg viewBox="0 0 24 24">
+            <path d="M12 10c-1.5-3-4.5-6-7.5-6C2 4 1.5 7.5 2.5 10.5c.8 2.4 3.2 4.2 5.8 4.7-2 .8-3.5 2.5-3.3 4.6.2 1.8 2 2.4 3.6 1.5 1.6-.9 2.7-2.7 3.4-4.8.7 2.1 1.8 3.9 3.4 4.8 1.6.9 3.4.3 3.6-1.5.2-2.1-1.3-3.8-3.3-4.6 2.6-.5 5-2.3 5.8-4.7C22.5 7.5 22 4 19.5 4 16.5 4 13.5 7 12 10zm0 0v9"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">蝴蝶首富</span>
+          <span class="brand-sub">BUTTERFLY TYCOON · VAULT</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#mechanism">分红机制</a></li>
+        <li><a href="#miner">矿机权益</a></li>
+        <li><a href="#backing">社区背书</a></li>
+        <li><a href="#community">社区矩阵</a></li>
+      </ul>
+
+      <a href="https://t.me/Trumpcn" target="_blank" rel="noopener" class="btn-gold">进入官方电报</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO 金库主视觉 -->
+    <section class="hero">
+      <div class="hero-vault-frame">
+        <span class="rivet tl"></span>
+        <span class="rivet tr"></span>
+        <span class="rivet bl"></span>
+        <span class="rivet br"></span>
+        <div class="vault-ring"></div>
+
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="vault-badge">
+              <span>✦</span> 火箭社区创始人“大爱天下”带队 · 目标强上币安现货
+            </div>
+
+            <h1 class="hero-title">蝴蝶首富</h1>
+            <div class="hero-subtitle">万 倍 之 约</div>
+
+            <p class="hero-quote">
+              振翅之间，改写财富。<br>
+              <strong>盈利的前提，是先知前提——是先知道什么时候不冒险。</strong>
+            </p>
+
+            <!-- 合约地址 -->
+            <div class="contract-box">
+              <div class="contract-info">
+                <div class="contract-label">BSC 合约地址 (Contract)</div>
+                <div class="contract-addr" id="contractText">0x02C64b9aEeeb4Fb6eAC37A9c72c9C82089d507777</div>
+              </div>
+              <button class="copy-btn" onclick="copyText('0x02C64b9aEeeb4Fb6eAC37A9c72c9C82089d507777', '合约地址已复制')">复制合约</button>
+            </div>
+
+            <div class="hero-actions">
+              <a href="https://pancakeswap.finance/swap?outputCurrency=0x02C64b9aEeeb4Fb6eAC37A9c72c9C82089d507777" target="_blank" rel="noopener" class="btn-gold">
+                🦋 立即买入 / 成为股东
+              </a>
+              <a href="https://bscscan.com/token/0x02C64b9aEeeb4Fb6eAC37A9c72c9C82089d507777" target="_blank" rel="noopener" class="btn-outline">
+                查看链上合约
+              </a>
+            </div>
+          </div>
+
+          <!-- 右侧金库大门蝴蝶展示视窗 -->
+          <div class="vault-poster-wrap">
+            <div class="vault-door-outer">
+              <div class="vault-door-inner">
+                <!-- 若同目录放置了 butterfly.jpg 则优先显示海报，否则展示内置金蝶金库图腾 -->
+                <img src="butterfly.jpg" alt="蝴蝶首富海报" onerror="this.style.display='none'; document.getElementById('posterFallback').style.display='flex';">
+                <div id="posterFallback" class="poster-fallback">
+                  <svg viewBox="0 0 200 160" fill="none">
+                    <defs>
+                      <radialGradient id="wingGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#fff8cc"/>
+                        <stop offset="55%" stop-color="#e6b94c"/>
+                        <stop offset="100%" stop-color="#7c560e"/>
+                      </radialGradient>
+                    </defs>
+                    <!-- 左翼 -->
+                    <path d="M95 80 C55 15, 10 20, 15 65 C18 92, 50 105, 92 90 Z" fill="url(#wingGlow)" stroke="#fff3b0" stroke-width="2"/>
+                    <!-- 右翼 -->
+                    <path d="M105 80 C145 15, 190 20, 185 65 C182 92, 150 105, 108 90 Z" fill="url(#wingGlow)" stroke="#fff3b0" stroke-width="2"/>
+                    <!-- 下左翼 -->
+                    <path d="M95 88 C65 105, 45 135, 65 145 C82 153, 94 120, 98 95 Z" fill="#c89226" stroke="#fff3b0" stroke-width="1.5"/>
+                    <!-- 下右翼 -->
+                    <path d="M105 88 C135 105, 155 135, 135 145 C118 153, 106 120, 102 95 Z" fill="#c89226" stroke="#fff3b0" stroke-width="1.5"/>
+                    <!-- 蝴蝶身体 -->
+                    <ellipse cx="100" cy="86" rx="5" ry="28" fill="#fff3b0"/>
+                    <circle cx="100" cy="54" r="6" fill="#fff3b0"/>
+                  </svg>
+                  <div class="fallback-title">蝴蝶首富 · 金库图腾</div>
+                  <div class="fallback-sub">人人可以是股东 · 天天时时来分红</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心数据栏 -->
+    <div class="stats-bar">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">90%</div>
+          <div class="stat-label">滑点分红 USDT 实时到账</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">10%</div>
+          <div class="stat-label">直接销毁 · 越烧越稀缺</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">200万+</div>
+          <div class="stat-label">持币即享自动分红矿机</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">7500x</div>
+          <div class="stat-label">火箭社区传奇背书</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 机制介绍 -->
+    <section id="mechanism">
+      <div class="section-header">
+        <div class="section-tag">TOKENOMICS · 核心机制</div>
+        <h2 class="section-title">不是炒作，是分红。不是meme，是机制。</h2>
+        <p class="section-desc">买3卖4滑点机制，把每一笔链上交易化作金库永动分红引擎，让持币者成为真正的股东。</p>
+      </div>
+
+      <div class="mechanism-grid">
+        <div class="gold-card">
+          <div class="card-icon">💎</div>
+          <h3>90% USDT 实时分红</h3>
+          <p>买入 3% / 卖出 4% 的滑点中，<span class="highlight-num">90% 直接分配给全体持币股东</span>，以 USDT 形式时时自动到账，无需手动领取。</p>
+        </div>
+
+        <div class="gold-card">
+          <div class="card-icon">🔥</div>
+          <h3>10% 直接销毁通缩</h3>
+          <p>滑点剩余的 <span class="highlight-num">10% 直接打入黑洞销毁</span>。流通筹码越烧越少，稀缺性随时间持续放大，分红生息与销毁通缩双轮驱动。</p>
+        </div>
+
+        <div class="gold-card">
+          <div class="card-icon">⛏️</div>
+          <h3>200万+ 持币 = 矿机</h3>
+          <p>持有 <span class="highlight-num">2,000,000 枚以上</span> 即等同于拥有一台永动矿机。只要链上有交易，就有源源不断的 USDT 分红自动进入您的金库。</p>
+        </div>
+      </div>
+
+      <!-- 滑点分配图解 -->
+      <div class="split-visual">
+        <div class="donut-wrap">
+          <div class="donut-ring">
+            <div class="donut-inner">
+              <span>90%</span>
+              <span>USDT 持股分红</span>
+            </div>
+          </div>
+        </div>
+        <div class="split-list">
+          <div class="split-item">
+            <strong>买入滑点 (Buy Tax)</strong>
+            <span>3%</span>
+          </div>
+          <div class="split-item">
+            <strong>卖出滑点 (Sell Tax)</strong>
+            <span>4%</span>
+          </div>
+          <div class="split-item">
+            <strong>滑点池分配 · 持币分红</strong>
+            <span>90% USDT</span>
+          </div>
+          <div class="split-item">
+            <strong>滑点池分配 · 黑洞销毁</strong>
+            <span>10% Burn</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 社区背书 -->
+    <section id="backing">
+      <div class="section-header">
+        <div class="section-tag">COMMUNITY BACKING · 实力背书</div>
+        <h2 class="section-title">传奇团队带队 · 共同打造币安现货</h2>
+      </div>
+
+      <div class="backing-box">
+        <div>
+          <h3 style="font-family:'Noto Serif SC',serif; font-size:1.6rem; color:var(--gold-light); margin-bottom:12px;">
+            由火箭社区创始人大爱天下带队
+          </h3>
+          <p style="color:var(--text-muted); font-size:0.96rem;">
+            延续 2024 年 7 个月打造 7500 倍传奇的社区基因，百城联动、万人共识，把“蝴蝶首富”推向更高舞台。
+          </p>
+          <ul class="backing-list">
+            <li><span class="gold-dot"></span><span><strong>100+ 家地推工作室</strong> 线下实体布道与网格推广</span></li>
+            <li><span class="gold-dot"></span><span><strong>200 位核心合伙人</strong> 共建共识矩阵</span></li>
+            <li><span class="gold-dot"></span><span><strong>目标强上币安现货</strong> 全球顶级流动性舞台</span></li>
+            <li><span class="gold-dot"></span><span><strong>24小时在线腾讯会议</strong> 实时策略同步与分红答疑</span></li>
+          </ul>
+        </div>
+
+        <div class="gold-vault-display">
+          <div style="font-size:0.8rem; color:var(--text-muted); letter-spacing:2px; margin-bottom:8px;">火箭社区历史战绩</div>
+          <div class="big-7500">7500x</div>
+          <div style="color:var(--gold-main); font-size:0.9rem; margin-top:8px;">2024 年 · 7个月传奇纪录</div>
+          <div style="margin-top:18px; padding-top:14px; border-top:1px solid rgba(230,185,76,0.2); color:var(--text-main); font-weight:700; font-size:0.92rem;">
+            蝴蝶首富 · 万倍之约
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 社区矩阵 -->
+    <section id="community">
+      <div class="section-header">
+        <div class="section-tag">OFFICIAL MATRIX · 官方矩阵</div>
+        <h2 class="section-title">加入金库社区 · 获取一手资讯</h2>
+        <p class="section-desc">请认准唯一官方合约与社区入口，谨防假冒。</p>
+      </div>
+
+      <div class="community-grid">
+        <div class="comm-card">
+          <div class="comm-head">
+            <div class="comm-badge">TG</div>
+            <div class="comm-title">官方电报群</div>
+          </div>
+          <div class="comm-val">https://t.me/Trumpcn</div>
+          <div style="display:flex; gap:10px;">
+            <a href="https://t.me/Trumpcn" target="_blank" rel="noopener" class="btn-gold" style="flex:1; padding:9px 12px; font-size:0.82rem;">进入电报</a>
+            <button class="btn-outline" style="padding:9px 12px; font-size:0.82rem;" onclick="copyText('https://t.me/Trumpcn', '官方电报链接已复制')">复制</button>
+          </div>
+        </div>
+
+        <div class="comm-card">
+          <div class="comm-head">
+            <div class="comm-badge">X</div>
+            <div class="comm-title">官方推特 (Twitter / X)</div>
+          </div>
+          <div class="comm-val">@hudieshoufu</div>
+          <div style="display:flex; gap:10px;">
+            <a href="https://x.com/hudieshoufu" target="_blank" rel="noopener" class="btn-gold" style="flex:1; padding:9px 12px; font-size:0.82rem;">前往推特</a>
+            <button class="btn-outline" style="padding:9px 12px; font-size:0.82rem;" onclick="copyText('@hudieshoufu', '推特账号已复制')">复制</button>
+          </div>
+        </div>
+
+        <div class="comm-card">
+          <div class="comm-head">
+            <div class="comm-badge">DB</div>
+            <div class="comm-title">Debox 官方群</div>
+          </div>
+          <div class="comm-val">https://m.debox.pro/group?id=asjc5szh&code=ve5b6czm</div>
+          <div style="display:flex; gap:10px;">
+            <a href="https://m.debox.pro/group?id=asjc5szh&code=ve5b6czm" target="_blank" rel="noopener" class="btn-gold" style="flex:1; padding:9px 12px; font-size:0.82rem;">进入 Debox</a>
+            <button class="btn-outline" style="padding:9px 12px; font-size:0.82rem;" onclick="copyText('https://m.debox.pro/group?id=asjc5szh&code=ve5b6czm', 'Debox 链接已复制')">复制</button>
+          </div>
+        </div>
+
+        <div class="comm-card">
+          <div class="comm-head">
+            <div class="comm-badge">会</div>
+            <div class="comm-title">24小时腾讯会议</div>
+          </div>
+          <div class="comm-val">会议号：#腾讯会议：837-0185-5497</div>
+          <button class="btn-gold" style="padding:9px 12px; font-size:0.82rem;" onclick="copyText('83701855497', '腾讯会议号已复制')">一键复制会议号</button>
+        </div>
+
+        <div class="comm-card" style="grid-column: span 1;">
+          <div class="comm-head">
+            <div class="comm-badge">中</div>
+            <div class="comm-title">电报中转群</div>
+          </div>
+          <div class="comm-val">1130858610</div>
+          <button class="btn-gold" style="padding:9px 12px; font-size:0.82rem;" onclick="copyText('1130858610', '中转群号已复制')">一键复制中转群号</button>
+        </div>
+
+        <div class="comm-card" style="grid-column: span 1;">
+          <div class="comm-head">
+            <div class="comm-badge">Q</div>
+            <div class="comm-title">QQ 官方聊天群</div>
+          </div>
+          <div class="comm-val">
+            1126563559 / 457773881 / 1044891185<br>
+            1128368381 / 830665159
+          </div>
+          <button class="btn-gold" style="padding:9px 12px; font-size:0.82rem;" onclick="copyText('112656355945777388110448911851128368381830665159', 'QQ群号已复制')">一键复制QQ群号</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">蝴蝶首富 · 万倍之约</div>
+      <p style="color: var(--text-muted); font-size: 0.88rem;">
+        振翅之间，改写财富 · 人人可以是股东 天天时时来分红
+      </p>
+      <p class="disclaimer">
+        风险提示：加密货币市场波动剧烈，本文档及官网内容仅供项目机制与社区信息展示，不构成任何投资建议或收益承诺。数字资产交易存在极高风险，请务必自行研究（DYOR）并严格控制风险。
+      </p>
+    </div>
+  </footer>
+
+  <!-- 复制提示 -->
+  <div id="toast" class="toast">已复制</div>
+
+  <script>
+    // 一键复制
+    function copyText(text, msg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg || '已复制到剪贴板';
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    // 金色粒子/浮光 Canvas
+    const canvas = document.getElementById('goldCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function createParticles() {
+      particles = [];
+      const count = Math.min(70, Math.floor(width / 22));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -Math.random() * 0.55 - 0.15,
+          alpha: Math.random() * 0.65 + 0.2,
+          pulse: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    createParticles();
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.pulse += 0.03;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.pulse));
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+        grad.addColorStop(0, `rgba(255, 243, 176, ${currentAlpha})`);
+        grad.addColorStop(0.5, `rgba(230, 185, 76, ${currentAlpha * 0.6})`);
+        grad.addColorStop(1, 'rgba(230, 185, 76, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
