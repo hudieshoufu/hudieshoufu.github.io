@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Butterfly-Tycoon-Singapore-Legal-Review-V1.1</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --gold:#a47b28;
+ --light:#ebc76b;
+ --dark:#1b1710;
+ --border:#d9c69c;
+}
+body{
+ margin:0;
+ background:#363636;
+ font-family:"Times New Roman","Microsoft YaHei",serif;
+ color:#222;
+}
+@page{
+ size:A4;
+ margin:0;
+}
+.page{
+ width:210mm;
+ height:297mm;
+ margin:20px auto;
+ padding:17mm 19mm 22mm;
+ position:relative;
+ background:white;
+ break-after:page;
+ box-shadow:0 6px 25px #0005;
+}
+.page:last-child{break-after:auto}
+.toolbar{
+ position:sticky;
+ top:0;
+ z-index:999;
+ background:#17140f;
+ padding:16px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+ font-family:Arial,sans-serif;
+ color:#e7c572;
+}
+button,.upload{
+ cursor:pointer;
+ padding:12px 23px;
+ border:1px solid #c7a050;
+ border-radius:6px;
+ background:#eac56c;
+ color:#201600;
+ font-size:15px;
+ font-weight:bold;
+}
+.upload{
+ background:transparent;
+ color:#eac56c;
+}
+#logoFile{display:none}
+header{
+ display:flex;
+ align-items:center;
+ height:65px;
+ border-bottom:2px solid var(--gold);
+ margin-bottom:33px;
+ padding-bottom:12px;
+}
+header img{
+ width:55px;
+ height:45px;
+ object-fit:cover;
+ object-position:center 25%;
+ background:#130e06;
+ border-radius:5px;
+}
+.brand{
+ margin-left:12px;
+ font-family:Arial,sans-serif;
+ font-weight:700;
+ font-size:15px;
+ letter-spacing:1px;
+ color:#252117;
+}
+.brand small{
+ display:block;
+ font-size:10px;
+ color:#987023;
+ margin-top:5px;
+ letter-spacing:1.5px;
+}
+.ref{
+ margin-left:auto;
+ text-align:right;
+ color:#777;
+ font-family:Arial,sans-serif;
+ font-size:10px;
+ line-height:1.7;
+}
+footer{
+ position:absolute;
+ bottom:12mm;
+ left:19mm;
+ right:19mm;
+ display:flex;
+ justify-content:space-between;
+ border-top:1px solid #bea36d;
+ padding-top:11px;
+ font-size:10px;
+ letter-spacing:.4px;
+ color:#786137;
+ font-family:Arial,sans-serif;
+}
+.kicker{
+ font-size:11px;
+ color:var(--gold);
+ letter-spacing:2px;
+ font-weight:bold;
+ font-family:Arial,sans-serif;
+ text-transform:uppercase;
+}
+h1{
+ font-size:38px;
+ line-height:1.2;
+ margin:15px 0;
+}
+h2{
+ font-size:30px;
+ line-height:1.2;
+ margin:10px 0 20px;
+ color:#211c12;
+}
+h3{
+ color:#85601b;
+ font-size:19px;
+ margin:23px 0 8px;
+}
+p,li{
+ font-size:15.5px;
+ line-height:1.6;
+ margin:8px 0;
+}
+ul,ol{
+ padding-left:23px;
+ margin:10px 0;
+}
+.line{
+ height:3px;
+ width:65px;
+ background:#b08b44;
+ margin:15px 0 24px;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-family:Arial,"Microsoft YaHei",sans-serif;
+ font-size:13px;
+ margin:17px 0;
+ line-height:1.45;
+}
+th{
+ background:#282218;
+ color:#f6dfa3;
+ text-align:left;
+ font-weight:600;
+ padding:11px 12px;
+}
+td{
+ border-bottom:1px solid #dfd6c3;
+ padding:10px 12px;
+ vertical-align:top;
+}
+tr:nth-child(even) td{background:#faf7ef}
+td:last-child{color:#664c1d}
+.box{
+ background:#faf6ec;
+ padding:17px 20px;
+ margin:18px 0;
+ border-left:4px solid #bc943f;
+}
+.box p{margin:5px 0}
+.note{
+ font-size:13px;
+ color:#646464;
+ line-height:1.6;
+}
+.address{
+ font-family:Consolas,monospace;
+ font-size:14px;
+ font-weight:bold;
+ overflow-wrap:anywhere;
+ color:#604513;
+}
+a{color:#8e671a;text-decoration:none}
+.cards{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ margin:20px 0;
+}
+.card{
+ border:1px solid #d5bd85;
+ text-align:center;
+ padding:20px 10px;
+ background:#fcf9f1;
+}
+.number{
+ font-family:Georgia,serif;
+ font-size:38px;
+ font-weight:bold;
+ color:#a17a28;
+}
+.label{
+ font-family:Arial,sans-serif;
+ font-size:11px;
+ letter-spacing:1px;
+ margin-top:9px;
+ color:#675127;
+ font-weight:bold;
+}
+.center{text-align:center}
+.bar{
+ height:20px;
+ width:100%;
+ display:flex;
+ overflow:hidden;
+ border-radius:3px;
+ margin:16px 0;
+}
+.bar .major{background:#d4a84d;width:90%}
+.bar .minor{background:#30271a;width:10%}
+.circle{
+ width:180px;
+ height:180px;
+ margin:20px auto;
+ border-radius:50%;
+ background:conic-gradient(#cda243 0 90%,#30271a 90% 100%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.circle div{
+ width:136px;
+ height:136px;
+ border-radius:50%;
+ background:white;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ font-size:36px;
+ color:#916718;
+ font-weight:bold;
+}
+.circle small{
+ font-size:11px;
+ margin-top:4px;
+ font-family:Arial,sans-serif;
+}
+.cover{
+ color:#f3db9b;
+ background:radial-gradient(ellipse at 50% 30%,#3b2a09,#151005 50%,#090704);
+ text-align:center;
+ padding:24mm 17mm;
+}
+.cover:before{
+ content:"";
+ position:absolute;
+ inset:8mm;
+ border:1px solid #d0a64f;
+ pointer-events:none;
+}
+.cover:after{
+ content:"";
+ position:absolute;
+ inset:10mm;
+ border:1px solid #655021;
+ pointer-events:none;
+}
+.cover .kicker{color:#dfbd6b}
+.cover img{
+ display:block;
+ width:244px;
+ height:181px;
+ object-fit:contain;
+ margin:23px auto;
+}
+.cover h1{
+ color:#f6d886;
+ font-size:39px;
+ letter-spacing:1px;
+ margin:14px 0;
+}
+.cover h2{
+ color:#f4dfac;
+ font-size:29px;
+ letter-spacing:2px;
+ margin:20px 0;
+}
+.cover .cn{
+ font-size:27px;
+ letter-spacing:10px;
+ font-weight:bold;
+}
+.cover .rule{
+ height:1px;
+ width:65%;
+ margin:28px auto;
+ background:linear-gradient(90deg,transparent,#e0b553,transparent);
+}
+.cover p{
+ color:#d5be8c;
+ font-size:16px;
+ margin:8px 0;
+}
+.cover .draft{
+ border:1px solid #8a692c;
+ padding:11px;
+ color:#edce83;
+ max-width:440px;
+ margin:25px auto;
+ font-family:Arial,sans-serif;
+ font-size:10px;
+ letter-spacing:1px;
+}
+.toc{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ border-bottom:1px dotted #bbaa84;
+ padding:13px 0;
+ font-size:16px;
+}
+.toc b{
+ color:#a17b2c;
+ font-family:Arial,sans-serif;
+ min-width:28px;
+ font-size:13px;
+}
+.toc span:last-child{
+ margin-left:auto;
+ font-size:13px;
+ color:#8d6a25;
+}
+.status{
+ font-family:Arial,sans-serif;
+ font-size:11px;
+ font-weight:bold;
+ color:#78541a;
+ background:#f6ecd2;
+ padding:8px 10px;
+ display:inline-block;
+}
+.step{
+ padding-left:18px;
+ border-left:2px solid #b9903d;
+ margin:20px 0;
+}
+.step h3{margin:0 0 6px}
+.step p{margin:0}
+.compact td,.compact th{
+ padding:8px 10px;
+ font-size:12px;
+}
+@media print{
+ body{background:white}
+ .toolbar{display:none}
+ .page{
+  margin:0;
+  box-shadow:none;
+ }
+ *{
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+ }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+<label class="upload" for="logoFile">选择蝴蝶Logo</label>
+<input type="file" id="logoFile" accept="image/*">
+<button onclick="exportPDF()">生成PDF</button>
+<span id="status">A4 · 16页 · V1.1</span>
+</div>
+
+<main id="book">
+
+<section class="page cover">
+<div class="kicker">REPUBLIC OF SINGAPORE</div>
+
+<img class="logo" src="logo.png" alt="Golden Butterfly">
+
+<h1>BUTTERFLY TYCOON</h1>
+<div class="cn">蝴蝶首富</div>
+
+<div class="rule"></div>
+
+<div class="kicker">SINGAPORE TOKEN CLASSIFICATION</div>
+
+<h2>LEGAL REVIEW DOSSIER</h2>
+
+<p>Legal and Regulatory Assessment Materials</p>
+
+<div class="rule"></div>
+
+<p>BNB SMART CHAIN · BEP-20</p>
+<p>1,000,000,000 TOKENS</p>
+
+<br>
+
+<div class="kicker">PREPARED FOR COUNSEL REVIEW</div>
+
+<p>Intended Recipient: KGP Legal LLC</p>
+
+<p>Singapore</p>
+
+<br>
+
+<p>16 December 2026</p>
+
+<p>BT-SG-LR-2026-1216 · VERSION 1.1</p>
+
+<div class="draft">
+PROJECT-PREPARED DRAFT · NOT AN EXECUTED LEGAL OPINION
+</div>
+</section>
+
+</main>
+
+<script>
+
+const CA="0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777";
+const SITE="https://hudieshoufu.github.io/";
+const REF="BT-SG-LR-2026-1216";
+
+const titles=[
+"Cover Page",
+"Table of Contents",
+"Executive Summary",
+"Corporate Information",
+"Scope of Legal Review",
+"Token Specifications",
+"Token Economics",
+"Token Distribution",
+"USDT Reward Mechanism",
+"Liquidity and LP Burning",
+"Smart Contract Controls",
+"Security Assessment Records",
+"Singapore Regulatory Framework",
+"Token Classification Review",
+"Exchange Listing Considerations",
+"Evidence Register and Legal Review"
+];
+
+function table(rows,heads=["Description","Information"],compact=false){
+return `<table class="${compact?"compact":""}">
+<thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
+<tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+</table>`;
+}
+
+function box(title,text){
+return `<div class="box"><div class="kicker">${title}</div><p>${text}</p></div>`;
+}
+
+const pages=[
+
+{
+k:"DOCUMENT INDEX",
+html:`
+${titles.map((t,i)=>`
+<div class="toc">
+<b>${String(i+1).padStart(2,"0")}</b>
+<span>${t}</span>
+<span>${String(i+1).padStart(2,"0")}</span>
+</div>`).join("")}
+
+${box("DOCUMENT STATUS",
+"This dossier has been prepared by the project for independent legal review. It has not been issued or signed by a law firm.")}
+`
+},
+
+{
+k:"PROJECT OVERVIEW",
+html:`
+<p>Butterfly Tycoon (蝴蝶首富), hereinafter referred to as the “Token”, is a community-driven digital asset project reported to have launched on BNB Smart Chain on 20 September 2026.</p>
+
+<p>The Token incorporates a transaction-based economic model involving USDT distributions to qualifying wallets and a token-burning mechanism.</p>
+
+<div class="cards">
+<div class="card">
+<div class="number">1B</div>
+<div class="label">TOTAL TOKEN SUPPLY</div>
+</div>
+<div class="card">
+<div class="number">18</div>
+<div class="label">DECIMAL PRECISION</div>
+</div>
+</div>
+
+<h3>3.1 Project Characteristics</h3>
+
+<ul>
+<li>Reported fixed token supply of one billion units.</li>
+<li>Transaction-based USDT distribution mechanism.</li>
+<li>Token burning funded by transaction fees.</li>
+<li>Reported renunciation of contract ownership.</li>
+<li>No private sale or presale reported.</li>
+<li>Reported permanent burning of initial LP tokens.</li>
+</ul>
+
+<h3>3.2 Purpose of This Dossier</h3>
+
+<p>This document consolidates project information for an independent assessment of the Token under Singapore law and for preparation of exchange due diligence materials.</p>
+
+${box("IMPORTANT LIMITATION",
+"The information presented is based primarily on project representations and does not establish regulatory compliance, security certification or exchange approval.")}
+`
+},
+
+{
+k:"ENTITY AND COUNSEL DETAILS",
+html:`
+<h3>4.1 Corporate Identity</h3>
+
+${table([
+["Reported Corporate Entity","FLAP"],
+["Jurisdiction","Republic of Singapore"],
+["Registration Number Supplied","121282"],
+["Corporate Registry","ACRA"],
+["Full Legal Name","Verification Pending"],
+["Complete UEN","Verification Pending"],
+["Project Website",`<a href="${SITE}">hudieshoufu.github.io</a>`]
+])}
+
+<p>The project representatives identify FLAP as the registered corporate entity associated with the Token. Its precise legal identity and relationship with the Token remain subject to documentary verification.</p>
+
+<h3>4.2 External Legal Counsel</h3>
+
+${table([
+["Firm Identified by Project","KGP Legal LLC"],
+["Reported Counsel","Lin YingXin"],
+["Jurisdiction","Singapore"],
+["Reported Position","Director, Head of Corporate Practice"],
+["Website",'<a href="https://www.kgplegal.com.sg">www.kgplegal.com.sg</a>'],
+["Formal Opinion","Not Provided"]
+])}
+
+<p class="note">The project reports that legal counsel has been engaged. This dossier is not authored, approved or signed by KGP Legal LLC or its personnel.</p>
+`
+},
+
+{
+k:"LEGAL REVIEW OBJECTIVES",
+html:`
+<p>The proposed legal review is intended to identify the regulatory treatment of the Token and relevant activities under the laws of Singapore.</p>
+
+<h3>5.1 Questions Presented</h3>
+
+<ol>
+<li>Whether the Token or any associated offering constitutes a capital markets product.</li>
+<li>Whether the holder reward mechanism creates legally relevant income participation rights.</li>
+<li>Whether the arrangement constitutes a collective investment scheme.</li>
+<li>Whether activities performed by participating entities constitute regulated payment services.</li>
+<li>Whether registration, licensing or disclosure requirements apply.</li>
+<li>Whether promotional activities engage applicable financial marketing restrictions.</li>
+</ol>
+
+<h3>5.2 Information Required</h3>
+
+<p>The review should consider all relevant constitutional documents, token terms, smart contract records, economic arrangements, marketing communications and agreements with third parties.</p>
+
+<h3>5.3 Jurisdictional Limitations</h3>
+
+<p>The proposed assessment concerns Singapore law. Legal treatment in other jurisdictions must be considered separately where relevant to issuance, marketing or distribution.</p>
+
+${box("SCOPE OF REVIEW",
+"No legal conclusion is expressed until the relevant facts, assumptions and supporting documents have been examined by qualified counsel.")}
+`
+},
+
+{
+k:"TOKEN IDENTIFICATION",
+html:`
+${table([
+["Token Name","蝴蝶首富"],
+["Token Symbol","蝴蝶首富"],
+["English Brand","Butterfly Tycoon"],
+["Blockchain","BNB Smart Chain"],
+["Chain ID","56"],
+["Token Standard","BEP-20"],
+["Total Supply","1,000,000,000"],
+["Decimals","18"],
+["Launch Date","20 September 2026"],
+["Buy Fee","3%"],
+["Sell Fee","4%"],
+["Reward Currency","USDT"],
+["Minimum Eligible Balance","2,000,000 Tokens"]
+])}
+
+<div class="box">
+<div class="kicker">SMART CONTRACT ADDRESS — PROJECT SUPPLIED</div>
+<p class="address">${CA}</p>
+<a href="https://bscscan.com/token/${CA}">View Token on BscScan →</a>
+</div>
+
+<h3>6.1 Address Reconciliation</h3>
+
+<p class="note">The submitted whitepaper contains inconsistent contract addresses on pages 4 and 10. The address above follows the project representative's repeated instructions and remains subject to on-chain confirmation.</p>
+`
+},
+
+{
+k:"TRANSACTION FEE MODEL",
+html:`
+<div class="cards">
+<div class="card">
+<div class="number">3%</div>
+<div class="label">BUY TRANSACTION FEE</div>
+</div>
+<div class="card">
+<div class="number">4%</div>
+<div class="label">SELL TRANSACTION FEE</div>
+</div>
+</div>
+
+<div class="circle">
+<div>90%<small>USDT REWARDS</small></div>
+</div>
+
+<div class="center label">90% HOLDER REWARDS · 10% TOKEN BURNING</div>
+
+<h3>7.1 Effective Fee Allocation</h3>
+
+${table([
+["Buy","2.70%","0.30%","3.00%"],
+["Sell","3.60%","0.40%","4.00%"]
+],["Transaction","Rewards","Burn","Total Fee"])}
+
+<h3>7.2 Economic Allocation</h3>
+
+<p>For every 100 units of transaction fees collected, the stated model allocates 90 units toward USDT holder rewards and 10 units toward token burning.</p>
+
+<p>The percentages are illustrative of the stated allocation before execution costs and conversion expenses.</p>
+
+${box("FEE DISCLOSURE",
+"Transaction fees are distinct from slippage, blockchain network costs and market price impact.")}
+`
+},
+
+{
+k:"SUPPLY AND OWNERSHIP",
+html:`
+<div class="card">
+<div class="number">1,000,000,000</div>
+<div class="label">STATED TOTAL TOKEN SUPPLY</div>
+</div>
+
+<h3>8.1 Team Allocation</h3>
+
+<div class="bar">
+<div class="major"></div>
+<div class="minor"></div>
+</div>
+
+<div class="center label">90% REMAINING ALLOCATION · 10% TEAM HOLDINGS</div>
+
+${table([
+["Project Team","100,000,000","10%"],
+["Remaining Allocation","900,000,000","90%"],
+["Total Supply","1,000,000,000","100%"]
+],["Category","Tokens","Percentage"])}
+
+<p>The project reports a team allocation of 10%. The remaining allocation has not been independently reconciled between community holdings, liquidity, treasury reserves and burned tokens.</p>
+
+<h3>8.2 Private Financing</h3>
+
+${table([
+["Private Sale","None Reported"],
+["Presale","None Reported"],
+["Additional Minting","Reported Disabled"]
+])}
+
+<h3>8.3 Supporting Information</h3>
+
+<p>Team wallet addresses, beneficial ownership records, vesting schedules and eligibility for rewards should be documented for independent review.</p>
+`
+},
+
+{
+k:"HOLDER DISTRIBUTIONS",
+html:`
+<div class="card">
+<div class="number">2,000,000</div>
+<div class="label">MINIMUM ELIGIBLE TOKEN BALANCE</div>
+</div>
+
+<p class="center note">Equivalent to 0.2% of the stated total token supply.</p>
+
+<div class="step">
+<h3>01 · Transaction Activity</h3>
+<p>Applicable buy and sell transactions generate fees under the stated economic model.</p>
+</div>
+
+<div class="step">
+<h3>02 · Fee Collection</h3>
+<p>Transaction fees provide the proposed funding source for holder rewards and token burning.</p>
+</div>
+
+<div class="step">
+<h3>03 · Reward Allocation</h3>
+<p>The stated mechanism directs 90% of collected transaction fees toward eligible holders.</p>
+</div>
+
+<div class="step">
+<h3>04 · USDT Distribution</h3>
+<p>Eligible wallets are intended to receive automated USDT distributions subject to smart contract conditions.</p>
+</div>
+
+<h3>9.1 Legal Considerations</h3>
+
+<p>The relationship between ownership and financial distributions requires assessment of any legally enforceable entitlement, income participation or collective investment characteristics.</p>
+
+${box("DISTRIBUTION RISK",
+"Reward amounts and frequency depend on actual trading activity. No minimum income, immediate payment or fixed return is guaranteed.")}
+`
+},
+
+{
+k:"LIQUIDITY ARRANGEMENTS",
+html:`
+<div class="card">
+<div class="number">USD 15,000</div>
+<div class="label">REPORTED INITIAL LIQUIDITY</div>
+</div>
+
+<h3>10.1 Initial Liquidity Provision</h3>
+
+<p>The project representatives state that liquidity equivalent to approximately USD 15,000 was provided in connection with the launch of the Token.</p>
+
+<h3>10.2 Permanent LP Token Burning</h3>
+
+<p>The project reports that liquidity provider tokens associated with the initial liquidity pool were permanently burned.</p>
+
+<p>Subject to verification, burning LP tokens is intended to prevent withdrawal of the corresponding liquidity through those tokens.</p>
+
+<h3>10.3 Evidence Schedule</h3>
+
+${table([
+["Initial Liquidity","USD 15,000 Reported"],
+["LP Token Status","Permanent Burn Reported"],
+["Liquidity Pool Address","Pending"],
+["Burn Transaction Hash","Pending"],
+["Burn Destination","Pending"],
+["Percentage Burned","Pending Verification"],
+["Current Liquidity Records","Pending"]
+])}
+
+<p class="note">LP token burning and transaction-funded token burning are separate mechanisms. Neither independently eliminates liquidity risks or guarantees market value.</p>
+`
+},
+
+{
+k:"TECHNICAL CHARACTERISTICS",
+html:`
+<h3>11.1 Contract Ownership</h3>
+
+<p>The project representatives state that ownership of the Token smart contract has been renounced.</p>
+
+<h3>11.2 Supply Controls</h3>
+
+<p>The project reports that additional token minting is disabled and the transaction fee parameters cannot be modified.</p>
+
+${table([
+["Ownership","Reported Renounced"],
+["Additional Minting","Reported Disabled"],
+["Buy Fee","Reported Fixed at 3%"],
+["Sell Fee","Reported Fixed at 4%"],
+["Fee Modification","Reported Disabled"],
+["LP Token Burning","Reported Permanent"],
+["Upgradeability","Verification Required"],
+["Alternative Privileged Roles","Verification Required"]
+],["Technical Parameter","Project-Reported Status"])}
+
+<h3>11.3 Verification Requirements</h3>
+
+<p>Technical evidence should establish whether the reported control restrictions apply to all relevant implementations and external controllers.</p>
+
+${box("TECHNICAL LIMITATION",
+"Ownership renunciation does not independently establish the absence of all administrative control, technical risk or legal obligations.")}
+`
+},
+
+{
+k:"INDEPENDENT AUDIT DOCUMENTATION",
+html:`
+<h3>12.1 Reported Security Assessment</h3>
+
+<p>The project representatives identify CertiK as the reported independent smart contract security auditor.</p>
+
+${table([
+["Reported Auditor","CertiK"],
+["Project","Butterfly Tycoon"],
+["Blockchain","BNB Smart Chain"],
+["Audit Report","Not Provided"],
+["Audit Reference","Pending"],
+["Audit Date","Pending"],
+["Contract Scope","Pending Verification"],
+["Findings","Not Established"],
+["Remediation Status","Not Established"]
+])}
+
+<h3>12.2 Submitted Document Review</h3>
+
+<p>The submitted file named hudieshoufu.kyc.pdf contains a ten-page project whitepaper. It describes the economic model, project identity and proposed roadmap.</p>
+
+<p>It does not establish completion of a CertiK audit or independent KYC verification.</p>
+
+<h3>12.3 Scope Confirmation</h3>
+
+<p>A genuine independent assessment report should identify the relevant deployed contract, implementation version, scope and assessment date.</p>
+
+${box("AUDIT STATUS",
+"No independent security certification or KYC approval is established by this dossier.")}
+`
+},
+
+{
+k:"APPLICABLE SINGAPORE LAW",
+html:`
+<h3>13.1 Securities and Futures Act 2001</h3>
+
+<p>The proposed assessment should consider whether the Token or associated arrangements constitute capital markets products, including securities or units in a collective investment scheme.</p>
+
+<h3>13.2 Payment Services Act 2019</h3>
+
+<p>The activities of each participating person should be examined to determine whether they constitute regulated payment services, including relevant digital payment token services.</p>
+
+<h3>13.3 Financial Services and Markets Act 2022</h3>
+
+<p>Services provided through Singapore-based entities to persons outside Singapore may require separate regulatory consideration.</p>
+
+<h3>13.4 Financial Advisers Act 2001</h3>
+
+<p>Promotional, recommendation and advisory activities should be examined against the applicable requirements for regulated financial advisory services.</p>
+
+<h3>13.5 MAS Regulatory Guidance</h3>
+
+<p>The analysis should consider current guidance issued by the Monetary Authority of Singapore, including guidance concerning tokenised capital markets products.</p>
+
+${box("REGULATORY APPROACH",
+"The legal classification depends on the substance of the relevant rights, economic arrangements and activities rather than the Token's marketing description alone.")}
+
+<p class="note">Applicable legislation, subsidiary legislation and guidance should be checked as of the date of any formal opinion.</p>
+`
+},
+
+{
+k:"CLASSIFICATION QUESTIONS",
+html:`
+<h3>14.1 Economic Participation Rights</h3>
+
+<p>Under the proposed economic model, qualifying holders may participate in distributions funded by transaction fees.</p>
+
+<p>The legal review should determine whether such distributions create enforceable payment obligations, income rights or other regulated economic interests.</p>
+
+<h3>14.2 Collective Investment Considerations</h3>
+
+<ul>
+<li>Whether participants contribute to pooled property.</li>
+<li>Whether any relevant property is managed collectively.</li>
+<li>Whether participants exercise day-to-day control.</li>
+<li>Whether distributions arise from relevant management arrangements.</li>
+<li>Whether statutory exclusions or exemptions apply.</li>
+</ul>
+
+<h3>14.3 Promotional Representations</h3>
+
+<p>The project materials include references to shareholder status, recurring distributions, potential price appreciation and prospective exchange listings.</p>
+
+<p>These statements should be examined alongside the actual legal rights and economic operation of the Token.</p>
+
+<h3>14.4 Preliminary Classification</h3>
+
+<div class="status">CLASSIFICATION PENDING INDEPENDENT LEGAL REVIEW</div>
+
+${box("NO FINAL DETERMINATION",
+"This dossier does not conclude that the Token is a non-security, exempt financial product or otherwise approved digital asset.")}
+`
+},
+
+{
+k:"EXCHANGE DUE DILIGENCE",
+html:`
+<div class="card">
+<div class="number">BINANCE</div>
+<div class="label">INTENDED EXCHANGE LISTING TARGET</div>
+</div>
+
+<h3>15.1 Application Objective</h3>
+
+<p>The project has identified Binance as its primary target for a potential spot market listing.</p>
+
+<p>This dossier is intended to organize relevant information for independent legal review and subsequent exchange due diligence preparation.</p>
+
+<h3>15.2 Proposed Supporting Documents</h3>
+
+<ul>
+<li>Corporate registration and business profile.</li>
+<li>Project whitepaper and token economics.</li>
+<li>Smart contract deployment records.</li>
+<li>Contract ownership renunciation evidence.</li>
+<li>Liquidity provision and LP token burn records.</li>
+<li>Independent security assessment report.</li>
+<li>Team allocation and beneficial ownership records.</li>
+<li>Independent Singapore legal opinion.</li>
+</ul>
+
+<h3>15.3 Listing Status</h3>
+
+${box("NO EXCHANGE APPROVAL",
+"Binance is identified solely as a target exchange. No listing approval, endorsement, acceptance or commercial partnership is established by this document.")}
+
+<p class="note">Exchange eligibility is subject to independent review by the relevant exchange and its applicable requirements.</p>
+`
+},
+
+{
+k:"SUPPORTING MATERIALS",
+html:`
+${table([
+["BT-001","Whitepaper V1.0","Received"],
+["BT-002","Golden Butterfly Emblem","Received"],
+["BT-003","Token Economic Model","Received"],
+["BT-004","Contract Address","Reconcile"],
+["BT-005","ACRA Registration","Pending"],
+["BT-006","Ownership Evidence","Pending"],
+["BT-007","LP Burn Evidence","Pending"],
+["BT-008","CertiK Audit Report","Pending"],
+["BT-009","Team Allocation","Reported"],
+["BT-010","Legal Engagement","Reported"]
+],["Reference","Document","Status"],true)}
+
+<h3>16.1 Intended Legal Review</h3>
+
+<p>Intended recipient: KGP Legal LLC, Singapore. The project identifies Lin YingXin as the intended reviewing counsel. Appointment and scope remain subject to confirmation.</p>
+
+<h3>16.2 Project Resources</h3>
+
+<p class="note">
+Website: <a href="${SITE}">hudieshoufu.github.io</a><br>
+X: <a href="https://x.com/hudieshoufu">@hudieshoufu</a><br>
+Telegram: <a href="https://t.me/Trumpcn">t.me/Trumpcn</a><br>
+DeBox: <a href="https://m.debox.pro/group?id=asjc5szh&code=ve5b6czm">Community Group</a><br>
+Tencent Meeting: 837-0185-5497
+</p>
+
+<h3>16.3 Regulatory References</h3>
+
+<p class="note">
+<a href="https://sso.agc.gov.sg/Act/SFA2001">Securities and Futures Act 2001</a> ·
+<a href="https://sso.agc.gov.sg/Act/PSA2019">Payment Services Act 2019</a> ·
+<a href="https://sso.agc.gov.sg/Act/FSMA2022">Financial Services and Markets Act 2022</a>
+</p>
+
+${box("FINAL DOCUMENT STATUS",
+"Unsigned project submission for counsel review. No third-party reliance, legal certification or regulatory approval is established.")}
+
+`
+}
+
+];
+
+const book=document.getElementById("book");
+
+pages.forEach((item,index)=>{
+ const n=index+2;
+ const page=document.createElement("section");
+ page.className="page";
+
+ page.innerHTML=`
+ <header>
+ <img class="logo headerLogo" src="logo.png" alt="BT">
+ <div class="brand">
+ BUTTERFLY TYCOON
+ <small>SINGAPORE LEGAL REVIEW</small>
+ </div>
+ <div class="ref">
+ ${REF}<br>
+ PROJECT DRAFT / V1.1
+ </div>
+ </header>
+
+ <div class="kicker">
+ ${String(n).padStart(2,"0")} · ${item.k}
+ </div>
+
+ <h2>${titles[n-1]}</h2>
+ <div class="line"></div>
+
+ <div class="content">${item.html}</div>
+
+ <footer>
+ <span>PROJECT DRAFT · NOT A LEGAL OPINION</span>
+ <span>16 DEC 2026</span>
+ <span>${String(n).padStart(2,"0")} / 16</span>
+ </footer>
+ `;
+
+ book.appendChild(page);
+});
+
+document.getElementById("logoFile").addEventListener("change",function(){
+
+ const file=this.files[0];
+ if(!file)return;
+
+ const reader=new FileReader();
+
+ reader.onload=function(event){
+
+ const original=event.target.result;
+ const image=new Image();
+
+ image.onload=function(){
+
+ document.querySelectorAll(".cover .logo").forEach(el=>{
+ el.src=original;
+ });
+
+ // Crop the upper emblem for document headers.
+ const canvas=document.createElement("canvas");
+ const ctx=canvas.getContext("2d");
+
+ const w=image.width;
+ const h=image.height;
+
+ const cropW=w*0.68;
+ const cropH=h*0.68;
+ const cropX=w*0.16;
+ const cropY=h*0.03;
+
+ canvas.width=Math.round(cropW);
+ canvas.height=Math.round(cropH);
+
+ ctx.drawImage(
+ image,
+ cropX,cropY,cropW,cropH,
+ 0,0,canvas.width,canvas.height
+ );
+
+ const emblem=canvas.toDataURL("image/png");
+
+ document.querySelectorAll(".headerLogo").forEach(el=>{
+ el.src=emblem;
+ });
+
+ document.getElementById("status").textContent=
+ "Logo已加载 · 16页 · 可以生成PDF";
+
+ };
+
+ image.src=original;
+ };
+
+ reader.readAsDataURL(file);
+});
+
+async function exportPDF(){
+
+ if(document.fonts && document.fonts.ready){
+ await document.fonts.ready;
+ }
+
+ await Promise.all(
+ Array.from(document.images).map(img=>
+ img.decode ? img.decode().catch(()=>{}) : Promise.resolve()
+ )
+ );
+
+ const overflow=[];
+
+ document.querySelectorAll(".page").forEach((page,i)=>{
+
+ const content=page.querySelector(".content");
+ const footer=page.querySelector("footer");
+
+ if(content && footer){
+
+ let fontSize=15.5;
+ const paragraphs=content.querySelectorAll("p:not(.note),li");
+
+ while(
+ content.getBoundingClientRect().bottom>
+ footer.getBoundingClientRect().top-10 &&
+ fontSize>12.5
+ ){
+ fontSize-=0.5;
+ paragraphs.forEach(p=>{
+ p.style.fontSize=fontSize+"px";
+ p.style.lineHeight="1.45";
+ });
+ }
+
+ if(content.getBoundingClientRect().bottom>
+ footer.getBoundingClientRect().top-5){
+ overflow.push(i+1);
+ }
+
+ }
+
+ if(page.scrollHeight>page.clientHeight+2 &&
+ !overflow.includes(i+1)){
+ overflow.push(i+1);
+ }
+
+ });
+
+ if(overflow.length){
+ alert("第"+overflow.join("、")+"页可能溢出，请检查打印预览。");
+ }
+
+ window.print();
+}
+
+</script>
+</body>
+</html>
