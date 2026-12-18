@@ -1,318 +1,564 @@
-const fs = require('fs');
-const path = require('path');
-
-const file = path.join(__dirname, 'whitepaper.html');
-
-if (!fs.existsSync(file)) {
-  throw new Error('未找到 whitepaper.html');
-}
-
-let html = fs.readFileSync(file, 'utf8');
-
-const logo = 'https://hudieshoufu.github.io/images.png';
-const backupLogo = 'https://raw.githubusercontent.com/hudieshoufu/hudieshoufu.github.io/main/images.png';
-
-function replaceOnce(pattern, replacement, name) {
-  const matches = html.match(new RegExp(pattern.source, 'g')) || [];
-  if (matches.length !== 1) {
-    throw new Error(name + ' 匹配数量异常：' + matches.length);
-  }
-  html = html.replace(pattern, () => replacement);
-}
-
-// 检查原始Logo引用
-const logos = html.match(/src="logo\.png"/g) || [];
-
-if (logos.length !== 3) {
-  throw new Error('原始Logo数量异常，停止修改');
-}
-
-// 删除顶部上传和PDF导出工具栏
-replaceOnce(
-  /<div class="toolbar">[\s\S]*?<\/div>\s*(?=<main id="book">)/,
-  '',
-  '顶部工具栏'
-);
-
-// 删除上传图片相关JS
-replaceOnce(
-  /document\.getElementById\('upload'\)\.onchange=function\(\)\{[\s\S]*?\n\};/,
-  '',
-  '图片上传脚本'
-);
-
-// 删除PDF打印样式
-html = html.replace(/^@page\{.*\}\s*$/gm, '');
-html = html.replace(/^@media print\{.*\}\s*$/gm, '');
-html = html.replace(/^\.toolbar\{.*\}\s*$/gm, '');
-html = html.replace(/^\.toolbar label\{.*\}\s*$/gm, '');
-html = html.replace(/^button\{.*\}\s*$/gm, '');
-html = html.replace(/break-after:page;/g, '');
-html = html.replace(/\.page:last-child\{break-after:auto\}/g, '');
-
-// 替换所有Logo，使用GitHub双线路
-html = html.replace(
-  /src="logo\.png"/g,
-  'src="' + logo + '"'
-);
-
-// 网站标签页图标及备用图片处理
-replaceOnce(
-  /<\/head>/,
-  `
-<link rel="icon" type="image/png" href="${logo}">
-<link rel="apple-touch-icon" href="${logo}">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#151006">
+<title>Butterfly Tycoon | Whitepaper V1.0</title>
+<link rel="icon" href="https://hudieshoufu.github.io/images.png">
+<link rel="apple-touch-icon" href="https://hudieshoufu.github.io/images.png">
 <script>
-document.addEventListener('error', function(event) {
-  const img = event.target;
-  if (!(img instanceof HTMLImageElement)) return;
-  if (!img.classList.contains('logo')) return;
-  if (img.dataset.retried) return;
-  img.dataset.retried = '1';
-  img.src = '${backupLogo}';
-}, true);
+document.addEventListener('error',function(e){
+ const img=e.target;
+ if(!(img instanceof HTMLImageElement))return;
+ if(!img.classList.contains('logo'))return;
+ if(img.dataset.retry)return;
+ img.dataset.retry='1';
+ img.src='https://raw.githubusercontent.com/hudieshoufu/hudieshoufu.github.io/main/images.png';
+},true);
 </script>
-</head>`,
-  '网页头部'
-);
-
-// 增加在线白皮书和手机适配样式
-replaceOnce(
-  /<\/style>/,
-  `
-/* Online Whitepaper */
-html {
-  scroll-behavior: smooth;
+<style>
+*{box-sizing:border-box}
+:root{
+ --gold:#e8bd62;
+ --light:#ffe5a2;
+ --muted:#c5baa2;
 }
-
-body {
-  background: #17130d;
-  margin: 0;
-  padding: 0;
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#17130d;
+ font-family:Arial,'Microsoft YaHei',sans-serif;
+ color:#f4eddf;
 }
-
-#book {
-  width: 100%;
-  margin: 0 auto;
+#book{
+ width:100%;
+ margin:0 auto;
 }
-
-.page {
-  width: min(210mm, 100%);
-  height: auto;
-  min-height: 297mm;
-  overflow: visible;
-  padding-bottom: 32mm;
-  box-shadow: 0 8px 35px rgba(0,0,0,.35);
+.page{
+ width:min(210mm,100%);
+ min-height:297mm;
+ height:auto;
+ margin:20px auto;
+ padding:19mm 18mm 30mm;
+ position:relative;
+ background:radial-gradient(ellipse at 85% 8%,#302209 0%,#151006 36%,#0c0a06 78%);
+ box-shadow:0 8px 35px rgba(0,0,0,.35);
 }
-
-.cover img.logo {
-  width: 285px;
-  max-width: 85%;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  margin: 42px auto 28px;
-  border-radius: 14px;
-  filter: drop-shadow(0 0 20px rgba(230,180,60,.18));
+.page:before{
+ content:'';
+ position:absolute;
+ inset:7mm;
+ border:1px solid #8c6b2b;
+ pointer-events:none;
 }
-
-header img.logo {
-  width: 62px;
-  height: 52px;
-  object-fit: contain;
-  border-radius: 7px;
+header,footer{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:1.8px;
 }
-
-.center img.logo {
-  max-width: 100%;
-  object-fit: contain;
+header{
+ border-bottom:1px solid #87682e;
+ padding-bottom:12px;
+ margin-bottom:43px;
 }
-
-.address {
-  overflow-wrap: anywhere;
-  word-break: break-all;
+header img{
+ width:60px;
+ height:50px;
+ object-fit:contain;
+ border-radius:7px;
 }
-
-a {
-  transition: color .2s;
+header strong{
+ margin-right:auto;
+ margin-left:12px;
+ font-size:12px;
 }
-
-a:hover {
-  color: #fff3c9;
+footer{
+ position:absolute;
+ bottom:13mm;
+ left:18mm;
+ right:18mm;
+ border-top:1px solid #735a2e;
+ padding-top:12px;
+ letter-spacing:1px;
 }
-
-@media (max-width: 820px) {
-  .page {
-    width: 100%;
-    height: auto;
-    min-height: auto;
-    margin: 0 0 14px;
-    padding: 38px 28px 82px;
-    box-shadow: none;
-  }
-
-  .page:before {
-    inset: 10px;
-  }
-
-  .cover {
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 60px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .cover:after {
-    inset: 14px;
-  }
-
-  .cover img.logo {
-    width: 235px;
-    margin: 32px auto 22px;
-  }
-
-  .cover h1 {
-    font-size: clamp(25px, 7vw, 36px);
-    letter-spacing: .5px;
-  }
-
-  .cover .cn {
-    font-size: 25px;
-    letter-spacing: 7px;
-  }
-
-  .cover .title {
-    font-size: 26px;
-    letter-spacing: 4px;
-    margin: 32px 0 15px;
-  }
-
-  .cover .tag {
-    font-size: 18px;
-  }
-
-  .cover .line {
-    margin: 23px auto;
-  }
-
-  header {
-    margin-bottom: 30px;
-    gap: 8px;
-    letter-spacing: .4px;
-  }
-
-  header img.logo {
-    width: 46px;
-    height: 42px;
-  }
-
-  header strong {
-    font-size: 11px;
-    margin-left: 0;
-  }
-
-  header span {
-    font-size: 9px;
-    text-align: right;
-  }
-
-  h2 {
-    font-size: 28px;
-    overflow-wrap: anywhere;
-  }
-
-  h3 {
-    font-size: 19px;
-  }
-
-  p, li {
-    font-size: 15px;
-    line-height: 1.8;
-  }
-
-  .kicker {
-    font-size: 10px;
-    letter-spacing: 1.6px;
-    line-height: 1.7;
-  }
-
-  .card {
-    padding: 17px 13px;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 10px;
-  }
-
-  .num {
-    font-size: clamp(25px,7vw,35px);
-    overflow-wrap: anywhere;
-  }
-
-  .quote {
-    font-size: 20px;
-    padding: 8px 15px;
-    margin: 25px 0;
-  }
-
-  table {
-    width: 100%;
-    table-layout: fixed;
-    font-size: 12px;
-  }
-
-  th, td {
-    padding: 11px 6px;
-    overflow-wrap: anywhere;
-  }
-
-  .address {
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  .step {
-    padding-left: 15px;
-  }
-
-  footer {
-    left: 25px;
-    right: 25px;
-    bottom: 24px;
-    font-size: 8px;
-    letter-spacing: .2px;
-    gap: 8px;
-  }
+h1,h2,h3{
+ font-family:Georgia,'Microsoft YaHei',serif;
+ color:var(--light);
 }
-</style>`,
-  '自适应样式'
-);
-
-// 完整性检查
-if (/window\.print|id="upload"|class="toolbar"|src="logo\.png"|导出 PDF/.test(html)) {
-  throw new Error('仍然存在旧的上传或PDF功能，已停止保存');
+h1{font-size:45px;margin:20px 0;line-height:1.2}
+h2{font-size:36px;margin:12px 0 28px;line-height:1.2}
+h3{font-size:21px;margin:27px 0 9px}
+p,li{
+ font-size:15px;
+ line-height:1.75;
+ color:#e0d8c7;
+ margin:10px 0;
 }
-
-if (!html.includes('const pages=[') || !html.includes('book.appendChild(section)')) {
-  throw new Error('白皮书正文结构异常');
+.kicker{
+ font-size:11px;
+ letter-spacing:3px;
+ color:var(--gold);
+ font-weight:bold;
+ text-transform:uppercase;
+ line-height:1.6;
 }
+.line{
+ width:64px;
+ height:3px;
+ background:var(--gold);
+ margin:20px 0 28px;
+}
+.card{
+ border:1px solid #6c5327;
+ background:#241b0c;
+ padding:19px 23px;
+ border-radius:10px;
+ margin:18px 0;
+}
+.num{
+ font-family:Georgia,serif;
+ font-size:43px;
+ color:var(--gold);
+ font-weight:bold;
+ overflow-wrap:anywhere;
+}
+.small{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.65;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+}
+.grid .card{margin:8px 0}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin:20px 0;
+ font-size:14px;
+}
+th,td{
+ text-align:left;
+ padding:13px 10px;
+ border-bottom:1px solid #554323;
+ overflow-wrap:anywhere;
+}
+th{background:#352711;color:var(--light)}
+td:last-child{color:#efcb80}
+a{
+ color:#f0cb7c;
+ text-decoration:none;
+ overflow-wrap:anywhere;
+ transition:color .2s;
+}
+a:hover{color:#fff3c9}
+.address{
+ font-family:monospace;
+ font-size:14px;
+ color:#ffdb8a;
+ overflow-wrap:anywhere;
+ word-break:break-all;
+ letter-spacing:.15px;
+}
+.cover{
+ text-align:center;
+ padding-top:33mm;
+ background:radial-gradient(ellipse at 50% 37%,#49330b,#1d1507 38%,#0c0904 75%);
+}
+.cover:after{
+ content:'';
+ position:absolute;
+ inset:10mm;
+ border:1px solid #503b18;
+ pointer-events:none;
+}
+.cover img{
+ width:285px;
+ max-width:85%;
+ height:auto;
+ object-fit:contain;
+ display:block;
+ margin:44px auto 25px;
+ border-radius:14px;
+ filter:drop-shadow(0 0 20px rgba(230,180,60,.18));
+}
+.cover h1{font-size:43px;letter-spacing:1px}
+.cover .cn{
+ font-size:31px;
+ letter-spacing:12px;
+ color:#f9d984;
+}
+.cover .title{
+ font-size:33px;
+ letter-spacing:8px;
+ margin:45px 0 18px;
+ color:var(--gold);
+}
+.cover .line{margin:27px auto;width:150px;height:1px}
+.cover .tag{
+ font-family:Georgia,serif;
+ font-size:20px;
+ font-style:italic;
+ color:#ffe5a2;
+}
+.brand-logo{
+ width:250px;
+ max-width:100%;
+ height:auto;
+ object-fit:contain;
+ border-radius:12px;
+}
+.ring{
+ width:188px;
+ height:188px;
+ border-radius:50%;
+ background:conic-gradient(#ecc465 0 90%,#795620 90% 100%);
+ display:grid;
+ place-items:center;
+ margin:24px auto;
+}
+.ring div{
+ background:#181106;
+ width:144px;
+ height:144px;
+ border-radius:50%;
+ display:grid;
+ place-content:center;
+ text-align:center;
+ color:var(--light);
+ font-size:36px;
+}
+.ring small{font-size:11px;letter-spacing:1px;margin-top:5px}
+.step{
+ border-left:2px solid var(--gold);
+ padding:3px 0 3px 20px;
+ margin:20px 0;
+}
+.step h3{margin:0 0 5px;font-size:19px}
+.step p{margin:5px 0;font-size:14px}
+.quote{
+ font-family:Georgia,serif;
+ font-style:italic;
+ font-size:23px;
+ line-height:1.5;
+ color:#f5d687;
+ border-left:2px solid var(--gold);
+ padding:10px 20px;
+ margin:35px 0;
+}
+.center{text-align:center}
+@media(max-width:820px){
+ .page{
+  width:100%;
+  min-height:auto;
+  margin:0 0 14px;
+  padding:38px 28px 85px;
+  box-shadow:none;
+ }
+ .page:before{inset:10px}
+ .cover{
+  min-height:100vh;
+  min-height:100svh;
+  padding:60px 25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+ }
+ .cover:after{inset:14px}
+ .cover img{width:235px;margin:32px auto 22px}
+ .cover h1{font-size:clamp(24px,7vw,36px);letter-spacing:.5px}
+ .cover .cn{font-size:25px;letter-spacing:7px}
+ .cover .title{font-size:26px;letter-spacing:4px;margin:32px 0 15px}
+ .cover .tag{font-size:18px}
+ .cover .line{margin:23px auto}
+ header{margin-bottom:30px;gap:8px;letter-spacing:.4px}
+ header img{width:46px;height:42px}
+ header strong{font-size:11px;margin-left:0}
+ header span{font-size:9px;text-align:right}
+ h2{font-size:28px;overflow-wrap:anywhere}
+ h3{font-size:19px}
+ p,li{font-size:15px;line-height:1.8}
+ .kicker{font-size:10px;letter-spacing:1.6px}
+ .card{padding:17px 13px}
+ .grid{gap:10px}
+ .num{font-size:clamp(24px,7vw,35px)}
+ .quote{font-size:20px;padding:8px 15px;margin:25px 0}
+ table{table-layout:fixed;font-size:12px}
+ th,td{padding:11px 6px}
+ .address{font-size:13px;line-height:1.8}
+ .step{padding-left:15px}
+ footer{left:25px;right:25px;bottom:24px;font-size:8px;letter-spacing:.2px;gap:8px}
+}
+</style>
+</head>
+<body>
+<main id="book">
 
-// 自动备份原文件
-const backup = file + '.bak.' + Date.now();
-fs.copyFileSync(file, backup);
+<section class="page cover" id="page-1">
+<div class="kicker">BNB SMART CHAIN · 2026</div>
+<img class="logo" src="https://hudieshoufu.github.io/images.png" alt="Butterfly Tycoon">
+<h1>BUTTERFLY TYCOON</h1>
+<div class="cn">蝴蝶首富</div>
+<div class="line"></div>
+<div class="kicker">THE 10,000X VISION</div>
+<p class="tag">One Flutter. A New Chapter in Wealth.</p>
+<div class="title">WHITEPAPER</div>
+<p>USDT REWARDS · TOKEN BURNING · COMMUNITY</p>
+<br>
+<p class="small">VERSION 1.0<br>DECEMBER 16, 2026</p>
+<p><a href="https://hudieshoufu.github.io/">hudieshoufu.github.io</a></p>
+</section>
 
-// 保存新版HTML
-fs.writeFileSync(file, html, 'utf8');
+</main>
+<script>
+const logo='https://hudieshoufu.github.io/images.png';
+const contract='0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777';
+const site='https://hudieshoufu.github.io/';
 
-console.log('修改完成');
-console.log('Logo已替换为 images.png');
-console.log('已删除PDF导出功能');
-console.log('已删除图片上传功能');
-console.log('已增加手机自适应');
-console.log('原文件备份：' + backup);
-console.log('新版文件：' + file);
+const pages=[
+
+['Executive Summary','PROJECT OVERVIEW',`
+<p>Butterfly Tycoon (蝴蝶首富) is a community-driven digital asset project on BNB Smart Chain. Its proposed economic model combines transaction-based USDT rewards and token burning.</p>
+<div class="quote">Every great transformation begins with a single flutter.</div>
+<h3>01 · Holder Participation</h3>
+<p>The project intends to allocate a portion of collected transaction fees to eligible token holders through a USDT distribution mechanism.</p>
+<h3>02 · Supply Reduction</h3>
+<p>A portion of collected fees is designated for token burning, with the objective of reducing the available token supply over time.</p>
+<h3>03 · Community Development</h3>
+<p>The community aims to expand through educational initiatives, online discussions, regional activities and international participation.</p>
+<div class="card">
+<div class="kicker">OUR VISION</div>
+<p>Build a recognizable digital asset community with transparent economic rules, accessible information and measurable on-chain activity.</p>
+</div>
+<p class="small">This whitepaper describes project-supplied information. It does not constitute an independent technical assessment.</p>
+`],
+
+['The Golden Vault Emblem','BRAND IDENTITY',`
+<div class="center">
+<img class="logo brand-logo" src="${logo}" alt="Butterfly Tycoon Emblem">
+</div>
+<h3>The Golden Butterfly</h3>
+<p>The golden butterfly represents transformation and the ability of small actions to create broader change. Its symmetrical wings reflect the project's two stated economic components: holder rewards and token burning.</p>
+<h3>The Golden Vault</h3>
+<p>The vault emblem reflects the project's visual identity. Gold signifies ambition, while the dark background emphasizes clarity and focus.</p>
+<h3>The Butterfly Effect</h3>
+<p>Individual participation contributes to a wider community. The project seeks to connect holders through shared information, open discussion and transparent reporting.</p>
+<div class="quote">The 10,000X Vision</div>
+<p class="small">The 10,000X Vision is a community slogan expressing ambition. It is not a price target, a forecast or a promised investment return. The vault emblem does not imply asset backing or guaranteed reserves.</p>
+`],
+
+['Token Information','TOKEN SPECIFICATIONS',`
+<table>
+<tr><th>Parameter</th><th>Specification</th></tr>
+<tr><td>Token Name</td><td>蝴蝶首富</td></tr>
+<tr><td>Token Symbol</td><td>蝴蝶首富</td></tr>
+<tr><td>English Brand</td><td>Butterfly Tycoon</td></tr>
+<tr><td>Blockchain</td><td>BNB Smart Chain</td></tr>
+<tr><td>Token Standard</td><td>BEP-20</td></tr>
+<tr><td>Total Supply</td><td>1,000,000,000</td></tr>
+<tr><td>Decimals</td><td>18</td></tr>
+<tr><td>Buy Fee</td><td>3%</td></tr>
+<tr><td>Sell Fee</td><td>4%</td></tr>
+<tr><td>Reward Currency</td><td>USDT</td></tr>
+<tr><td>Minimum Eligible Balance</td><td>2,000,000 Tokens</td></tr>
+</table>
+<div class="card">
+<div class="kicker">SMART CONTRACT ADDRESS</div>
+<p class="address">${contract}</p>
+<a href="https://bscscan.com/token/${contract}" target="_blank" rel="noopener">View Token on BscScan →</a>
+</div>
+<h3>Official Website</h3>
+<a href="${site}">${site}</a>
+<p class="small">Specifications are supplied by the project team and have not been independently verified against the deployed contract.</p>
+`],
+
+['Token Economics','FEE STRUCTURE',`
+<div class="card center">
+<div class="num">1,000,000,000</div>
+<div class="kicker">TOTAL TOKEN SUPPLY</div>
+</div>
+<div class="grid">
+<div class="card center">
+<div class="num">3%</div>
+<div class="kicker">BUY FEE</div>
+</div>
+<div class="card center">
+<div class="num">4%</div>
+<div class="kicker">SELL FEE</div>
+</div>
+</div>
+<div class="ring">
+<div>90%<small>USDT REWARDS</small></div>
+</div>
+<div class="center small">90% HOLDER REWARDS &nbsp; / &nbsp; 10% TOKEN BURNING</div>
+<table>
+<tr><th>Transaction</th><th>Rewards</th><th>Burn</th><th>Total Fee</th></tr>
+<tr><td>Buy</td><td>2.70%</td><td>0.30%</td><td>3.00%</td></tr>
+<tr><td>Sell</td><td>3.60%</td><td>0.40%</td><td>4.00%</td></tr>
+</table>
+<p>For every 100 units of fees collected, the intended allocation is 90 units toward holder rewards and 10 units toward burning.</p>
+<p class="small">These figures illustrate the stated fee model before conversion costs. Transaction fees are separate from slippage, price impact and blockchain network fees.</p>
+`],
+
+['USDT Holder Rewards','REWARD MECHANISM',`
+<div class="card center">
+<div class="num">2,000,000</div>
+<div class="kicker">MINIMUM ELIGIBLE TOKEN BALANCE</div>
+<p class="small">Equivalent to 0.2% of the stated total supply.</p>
+</div>
+<h3>How the Distribution Works</h3>
+<div class="step">
+<h3>01 · Trading Activity</h3>
+<p>Applicable buy and sell transactions generate fees under the proposed economic model.</p>
+</div>
+<div class="step">
+<h3>02 · Fee Collection</h3>
+<p>Collected transaction fees provide the funding source for the reward and burning mechanisms.</p>
+</div>
+<div class="step">
+<h3>03 · Reward Allocation</h3>
+<p>The stated model assigns 90% of collected fees to the holder reward mechanism.</p>
+</div>
+<div class="step">
+<h3>04 · USDT Distribution</h3>
+<p>Eligible wallets are intended to receive automated USDT distributions, subject to contract execution and liquidity conditions.</p>
+</div>
+<div class="card">
+<div class="kicker">DISTRIBUTION CONDITIONS</div>
+<p>Rewards depend on actual trading volume, conversion costs and eligibility rules. If trading activity declines, distributions may decrease or stop.</p>
+</div>
+<p class="small">Holding the minimum balance does not guarantee income, immediate payment or a fixed distribution frequency.</p>
+`],
+
+['Token Burning','SUPPLY REDUCTION',`
+<div class="card center">
+<div class="num">10%</div>
+<div class="kicker">OF COLLECTED TRANSACTION FEES</div>
+</div>
+<p>The stated token-burning mechanism directs a portion of collected fees toward reducing available token supply.</p>
+<h3>Illustrative Allocation</h3>
+<table>
+<tr><th>Collected Fees</th><th>Reward Allocation</th><th>Burn Allocation</th></tr>
+<tr><td>100 units</td><td>90 units</td><td>10 units</td></tr>
+<tr><td>1,000 units</td><td>900 units</td><td>100 units</td></tr>
+<tr><td>10,000 units</td><td>9,000 units</td><td>1,000 units</td></tr>
+</table>
+<h3>On-Chain Transparency</h3>
+<p>Burning activity should be supported by publicly accessible transaction records. The number of tokens removed depends on the burn implementation and applicable conversion rates.</p>
+<h3>Supply and Market Value</h3>
+<p>Reducing available supply may affect scarcity. Market value also depends on demand, liquidity and broader market conditions.</p>
+<div class="quote">The intended model connects trading activity with supply reduction.</div>
+<p class="small">The examples illustrate allocation percentages only. They do not represent historical transactions or projected returns.</p>
+`],
+
+['Community & Leadership','COMMUNITY DEVELOPMENT',`
+<h3>Community Leadership</h3>
+<p>According to the project team, Butterfly Tycoon is led by Da Ai Tian Xia, founder of the Rocket Community.</p>
+<p>The team describes its development strategy as a combination of regional outreach, online participation and community partnerships.</p>
+<div class="grid">
+<div class="card center">
+<div class="num">100+</div>
+<div class="kicker">LOCAL OUTREACH TEAMS</div>
+</div>
+<div class="card center">
+<div class="num">200</div>
+<div class="kicker">COMMUNITY PARTNERS</div>
+</div>
+</div>
+<p class="small">Community figures are project-reported and have not been independently verified.</p>
+<h3>Regional Activities</h3>
+<p>Local teams aim to organize discussions, explain token mechanics and introduce participants to publicly available project resources.</p>
+<h3>Online Community</h3>
+<p>Telegram, X, QQ, DeBox and Tencent Meeting are the project's stated communication channels.</p>
+<h3>Community Priorities</h3>
+<ul>
+<li>Publish clear explanations of the token's economic rules.</li>
+<li>Provide accessible links to on-chain records.</li>
+<li>Communicate changes to project parameters and plans.</li>
+</ul>
+`],
+
+['Development Roadmap','FUTURE OBJECTIVES',`
+<p>The following roadmap outlines proposed development objectives. Timing and execution depend on technical progress, resources and third-party decisions.</p>
+<div class="step">
+<h3>Phase 01 · Foundation</h3>
+<p>Publish project documentation, confirm token specifications, establish communication channels and provide accessible contract information.</p>
+</div>
+<div class="step">
+<h3>Phase 02 · Community Expansion</h3>
+<p>Develop regional communities, organize educational meetings, expand multilingual materials and establish community partnerships.</p>
+</div>
+<div class="step">
+<h3>Phase 03 · Technical Transparency</h3>
+<p>Develop a public dashboard for reward distributions and token burns. Seek an independent smart contract security assessment and publish its scope and findings if completed.</p>
+</div>
+<div class="step">
+<h3>Phase 04 · Global Recognition</h3>
+<p>Explore international exchange listing applications, including potential consideration for Binance Spot, subject to exchange requirements.</p>
+</div>
+<div class="card">
+<div class="kicker">EXCHANGE LISTING STATUS</div>
+<p>No exchange listing, Binance partnership or listing approval is confirmed by this document.</p>
+</div>
+<p class="small">The roadmap represents intentions rather than completed milestones or binding commitments.</p>
+`],
+
+['Community & Contact','OFFICIAL RESOURCES',`
+<table>
+<tr><th>Platform</th><th>Contact</th></tr>
+<tr><td>Website</td><td><a href="${site}">hudieshoufu.github.io</a></td></tr>
+<tr><td>Blockchain Explorer</td><td><a href="https://bscscan.com/token/${contract}" target="_blank" rel="noopener">BscScan Token Page</a></td></tr>
+<tr><td>X / Twitter</td><td><a href="https://x.com/hudieshoufu" target="_blank" rel="noopener">@hudieshoufu</a></td></tr>
+<tr><td>Telegram</td><td><a href="https://t.me/Trumpcn" target="_blank" rel="noopener">t.me/Trumpcn</a></td></tr>
+<tr><td>DeBox</td><td><a href="https://m.debox.pro/group?id=asjc5szh&amp;code=ve5b6czm" target="_blank" rel="noopener">Join Community</a></td></tr>
+<tr><td>QQ Gateway Group</td><td>1130858610</td></tr>
+<tr><td>Tencent Meeting</td><td>837-0185-5497</td></tr>
+<tr><td>Community Conference</td><td>24/7 Meeting Room</td></tr>
+</table>
+<div class="card">
+<div class="kicker">CONTRACT ADDRESS</div>
+<p class="address">${contract}</p>
+</div>
+<h3>Risk Disclosure</h3>
+<p class="small">This whitepaper presents project-supplied information and development objectives. It does not constitute a security audit, financial advice or a guarantee of future performance.</p>
+<p class="small">Digital assets involve substantial risks, including market volatility, liquidity limitations, contract failures and potential loss of capital. Reward distributions and token burns do not guarantee profits.</p>
+<p class="small">The 10,000X Vision is an aspirational slogan. No historical performance, third-party certification or exchange endorsement is established by this document.</p>
+<div class="center" style="margin-top:30px;color:#e8bd62">© 2026 BUTTERFLY TYCOON COMMUNITY</div>
+`]
+
+];
+
+const book=document.getElementById('book');
+
+pages.forEach(([title,label,content],i)=>{
+ const section=document.createElement('section');
+ const number=String(i+2).padStart(2,'0');
+ section.className='page';
+ section.id='page-'+(i+2);
+ section.innerHTML=`
+ <header>
+ <img class="logo" src="${logo}" alt="Butterfly Tycoon">
+ <strong>BUTTERFLY TYCOON</strong>
+ <span>WHITEPAPER / V1.0</span>
+ </header>
+ <div class="kicker">${number} — ${label}</div>
+ <h2>${title}</h2>
+ <div class="line"></div>
+ ${content}
+ <footer>
+ <a href="${site}">HUDIESHOUFU.GITHUB.IO</a>
+ <span>DECEMBER 2026</span>
+ <span>${number} / 10</span>
+ </footer>`;
+ book.appendChild(section);
+});
+</script>
+</body>
+</html>
