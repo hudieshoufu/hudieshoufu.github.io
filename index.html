@@ -346,7 +346,7 @@
     /* 合约地址盒 */
     .contract-box {
       background: rgba(6, 4, 2, 0.85);
-      border: 1px solid rgba(230, 185, 76, 0.4);
+      border: 1.5px solid rgba(255,243,176,0.75);
       border-radius: 10px;
       padding: 12px 16px;
       display: flex;
@@ -354,7 +354,8 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 24px;
-      box-shadow: inset 0 0 15px rgba(230, 185, 76, 0.08);
+      box-shadow: 0 0 26px rgba(230,185,76,0.28), inset 0 0 22px rgba(230,185,76,0.12);
+      animation: contractGlow 2.8s ease-in-out infinite;
     }
 
     .contract-info {
@@ -370,8 +371,10 @@
 
     .contract-addr {
       font-family: monospace;
-      font-size: 0.9rem;
-      color: var(--gold-light);
+      font-size: 1.02rem;
+      color: #fff6cc;
+      text-shadow: 0 0 12px rgba(230,185,76,0.65);
+      letter-spacing: 0.4px;
       word-break: break-all;
     }
 
@@ -917,6 +920,16 @@
       50% { box-shadow: 0 0 65px rgba(230, 185, 76, 0.55), 0 20px 50px rgba(0, 0, 0, 0.9); }
     }
 
+    @keyframes contractGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(230,185,76,0.25), inset 0 0 18px rgba(230,185,76,0.1); }
+      50% { box-shadow: 0 0 38px rgba(230,185,76,0.58), inset 0 0 28px rgba(230,185,76,0.22); }
+    }
+
+    @keyframes pulseText {
+      0%, 100% { filter: drop-shadow(0 0 18px rgba(230,185,76,0.45)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 42px rgba(230,185,76,0.9)); transform: scale(1.03); }
+    }
+
     /* 响应式 */
     @media (max-width: 960px) {
       .hero-grid,
@@ -936,6 +949,19 @@
       }
       .nav-links {
         display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .bnb-route-grid {
+        grid-template-columns: 1fr;
+      }
+      .contract-highlight-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .contract-highlight .copy-btn {
+        width: 100%;
       }
     }
 
@@ -962,6 +988,235 @@
         width: 100%;
       }
     }
+
+    /* ===== 新增：公告滚动条 ===== */
+    .announcement-strip {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(230,185,76,0.16), rgba(255,243,176,0.28), rgba(230,185,76,0.16));
+      border: 1px solid rgba(255,243,176,0.75);
+      box-shadow: 0 0 28px rgba(230,185,76,0.35), inset 0 0 18px rgba(255,243,176,0.12);
+      padding: 10px 0;
+    }
+
+    .announcement-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+      will-change: transform;
+    }
+
+    .announcement-track span {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff6cc;
+      letter-spacing: 1px;
+      text-shadow: 0 0 14px rgba(230,185,76,0.75);
+      padding: 0 34px;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== 新增：独立显眼合约横幅 ===== */
+    .contract-highlight {
+      max-width: 1200px;
+      margin: 30px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .contract-highlight-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 28px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 15% 50%, rgba(255,243,176,0.18), transparent 45%),
+        linear-gradient(135deg, rgba(30,22,10,0.96), rgba(10,7,3,0.98));
+      border: 2px solid rgba(255,243,176,0.85);
+      box-shadow: 0 0 45px rgba(230,185,76,0.42), inset 0 0 32px rgba(230,185,76,0.14);
+      animation: contractGlow 2.8s ease-in-out infinite;
+    }
+
+    .contract-highlight-label {
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      color: var(--gold-main);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .contract-highlight-addr {
+      font-family: 'Cinzel', 'Noto Sans SC', monospace;
+      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+      font-weight: 900;
+      color: #fff6cc;
+      text-shadow: 0 0 18px rgba(230,185,76,0.85), 0 0 40px rgba(230,185,76,0.4);
+      word-break: break-all;
+      letter-spacing: 1px;
+      line-height: 1.35;
+    }
+
+    .contract-highlight .copy-btn {
+      padding: 13px 24px;
+      font-size: 0.92rem;
+      background: linear-gradient(135deg, #fff3b0, #e6b94c);
+      color: #140e03;
+      border: 1px solid #fff6cc;
+      box-shadow: 0 0 22px rgba(230,185,76,0.55);
+      font-weight: 800;
+    }
+
+    .contract-highlight .copy-btn:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 0 34px rgba(230,185,76,0.85);
+    }
+
+    /* ===== 新增：BNB路线板块 ===== */
+    .bnb-route-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 42px;
+    }
+
+    .route-card {
+      position: relative;
+      padding: 30px 26px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(30, 22, 10, 0.92), rgba(10, 7, 3, 0.96));
+      border: 1px solid rgba(230, 185, 76, 0.42);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(230,185,76,0.06);
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .route-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-light);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.8), 0 0 28px rgba(230,185,76,0.22);
+    }
+
+    .route-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,243,176,0.1), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.7s;
+    }
+
+    .route-card:hover::after {
+      left: 140%;
+    }
+
+    .route-card h3 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.32rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .route-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.8;
+    }
+
+    /* ===== 新增：倒计时冲锋盒 ===== */
+    .countdown-box {
+      margin-top: 36px;
+      text-align: center;
+      padding: 38px 26px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(230,185,76,0.28), transparent 62%),
+        linear-gradient(135deg, rgba(28,20,9,0.96), rgba(9,6,2,0.98));
+      border: 2px solid rgba(255,243,176,0.72);
+      box-shadow: 0 0 50px rgba(230,185,76,0.38), inset 0 0 40px rgba(230,185,76,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .countdown-box::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(from 0deg, transparent, rgba(255,243,176,0.08), transparent 30%);
+      animation: spinSlow 12s linear infinite;
+      pointer-events: none;
+    }
+
+    .countdown-box > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .countdown-label {
+      font-size: 0.95rem;
+      letter-spacing: 4px;
+      color: var(--gold-main);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .countdown-days {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(4rem, 10vw, 7rem);
+      font-weight: 900;
+      background: linear-gradient(180deg, #fff7d6 0%, #ffd966 40%, #e6b94c 70%, #b07a1a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 28px rgba(230,185,76,0.65));
+      line-height: 1;
+      animation: pulseText 1.8s ease-in-out infinite;
+    }
+
+    .countdown-days-unit {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--gold-main);
+      text-shadow: 0 0 18px rgba(230,185,76,0.7);
+    }
+
+    .countdown-time {
+      font-family: 'Cinzel', 'Noto Sans SC', monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-main);
+      letter-spacing: 2px;
+      margin-top: 8px;
+      text-shadow: 0 0 14px rgba(230, 185, 76, 0.65);
+    }
+
+    .countdown-cta {
+      margin-top: 18px;
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: 8px;
+      background: linear-gradient(90deg, #fff3b0, #ffd966, #e6b94c, #fff3b0);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShine 2s linear infinite, pulseText 1.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 22px rgba(230,185,76,0.6));
+    }
   </style>
 </head>
 <body>
@@ -987,6 +1242,7 @@
       </a>
 
       <ul class="nav-links">
+        <li><a href="#bnb-route">BNB路线</a></li>
         <li><a href="#mechanism">分红机制</a></li>
         <li><a href="#miner">矿机权益</a></li>
         <li><a href="#backing">社区背书</a></li>
@@ -1007,6 +1263,14 @@
         <span class="rivet br"></span>
         <div class="vault-ring"></div>
 
+        <!-- 新增：顶部滚动公告 -->
+        <div class="announcement-strip">
+          <div class="announcement-track">
+            <span>🔥 蝴蝶首富今天上币安现货倒计时 14 天 · 20 美金上币安现货还有 1000 多倍 · 最后低价位筹码的机会就在现在 · 兄弟们冲 冲 冲！</span>
+            <span>🔥 蝴蝶首富今天上币安现货倒计时 14 天 · 20 美金上币安现货还有 1000 多倍 · 最后低价位筹码的机会就在现在 · 兄弟们冲 冲 冲！</span>
+          </div>
+        </div>
+
         <div class="hero-grid">
           <div class="hero-content">
             <div class="vault-badge">
@@ -1025,16 +1289,16 @@
             <div class="contract-box">
               <div class="contract-info">
                 <div class="contract-label">BSC 合约地址 (Contract)</div>
-                <div class="contract-addr" id="contractText">0x02C64b9aEeeb4Fb6eAC37A9c72c9C82089d507777</div>
+                <div class="contract-addr" id="contractText">0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777</div>
               </div>
-              <button class="copy-btn" onclick="copyText('0x02C64b9aEeeb4Fb6eAC37A9c72c9C82089d507777', '合约地址已复制')">复制合约</button>
+              <button class="copy-btn" onclick="copyText('0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777', '合约地址已复制')">复制合约</button>
             </div>
 
             <div class="hero-actions">
-              <a href="https://pancakeswap.finance/swap?outputCurrency=0x02C64b9aEeeb4Fb6eAC37A9c72c9C82089d507777" target="_blank" rel="noopener" class="btn-gold">
+              <a href="https://pancakeswap.finance/swap?outputCurrency=0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777" target="_blank" rel="noopener" class="btn-gold">
                 🦋 立即买入 / 成为股东
               </a>
-              <a href="https://bscscan.com/token/0x02C64b9aEeeb4Fb6eAC37A9c72c9C82089d507777" target="_blank" rel="noopener" class="btn-outline">
+              <a href="https://bscscan.com/token/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777" target="_blank" rel="noopener" class="btn-outline">
                 查看链上合约
               </a>
             </div>
@@ -1098,6 +1362,69 @@
         </div>
       </div>
     </div>
+
+    <!-- 新增：显眼合约地址横幅 -->
+    <div class="contract-highlight">
+      <div class="contract-highlight-inner">
+        <div>
+          <div class="contract-highlight-label">唯一官方合约地址 · BSC · 请认准</div>
+          <div class="contract-highlight-addr">0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777</div>
+        </div>
+        <button class="copy-btn" onclick="copyText('0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777', '合约地址已复制')">📋 复制合约地址</button>
+      </div>
+    </div>
+
+    <!-- 新增：BNB 路线与回购销毁 -->
+    <section id="bnb-route">
+      <div class="section-header">
+        <div class="section-tag">BNB ROUTE · 币安现货路线</div>
+        <h2 class="section-title">上币安现货后 · 走BNB的路线</h2>
+        <p class="section-desc">蝴蝶首富上币安现货后的路线走的是BNB的路线。每季度大爱资本拿出利润的30%来回购销毁蝴蝶首富，目标价格和BNB 1比1。</p>
+      </div>
+
+      <div class="bnb-route-grid">
+        <div class="route-card">
+          <div class="card-icon">🛣️</div>
+          <h3>走 BNB 的路线</h3>
+          <p>蝴蝶首富上币安现货后的路线走的是 <span class="highlight-num">BNB 的路线</span>，以持续回购销毁与极致通缩驱动价值成长，打造属于社区的币安现货传奇。</p>
+        </div>
+        <div class="route-card">
+          <div class="card-icon">💎</div>
+          <h3>每季度 30% 利润回购销毁</h3>
+          <p><span class="highlight-num">每季度大爱资本拿出利润的 30%</span> 来回购销毁蝴蝶首富，流通筹码持续减少，价值底座不断增厚，越烧越稀缺。</p>
+        </div>
+        <div class="route-card">
+          <div class="card-icon">🎯</div>
+          <h3>目标价格 1:1 BNB</h3>
+          <p>蝴蝶首富目标价格和 <span class="highlight-num">BNB 1比1</span>。万倍之约不是口号，是机制、回购销毁与全球社区共识共同推进的路线图。</p>
+        </div>
+        <div class="route-card">
+          <div class="card-icon">🚀</div>
+          <h3>已超越 BNB / ETH 1:1</h3>
+          <p>蝴蝶首富价格已经 <span class="highlight-num">超越 BNB 和 ETH 1比1</span>，社区共识持续裂变，目标强上币安现货，让每一位股东共享金库分红。</p>
+        </div>
+      </div>
+
+      <div class="countdown-box">
+        <div class="countdown-label">蝴蝶首富今天上币安现货倒计时</div>
+        <div style="display:flex; align-items:baseline; justify-content:center; gap:10px;">
+          <div class="countdown-days" id="countdownDays">14</div>
+          <div class="countdown-days-unit">天</div>
+        </div>
+        <div class="countdown-time" id="countdownTime"></div>
+        <p style="color:var(--gold-light); font-size:1.1rem; font-weight:800; margin: 12px 0 6px; text-shadow:0 0 18px rgba(230,185,76,0.55); letter-spacing:1px;">
+          最后低价位筹码的机会就在现在
+        </p>
+        <p style="color:var(--text-main); font-size:1.05rem; margin: 4px 0 0;">
+          20 美金上币安现货还有 <strong style="color:var(--gold-main); font-size:1.5em; text-shadow:0 0 18px rgba(230,185,76,0.6);">1000 多倍</strong>
+        </p>
+        <div class="countdown-cta">兄弟们冲 冲 冲！</div>
+        <div style="margin-top:22px; display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+          <a href="https://pancakeswap.finance/swap?outputCurrency=0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777" target="_blank" rel="noopener" class="btn-gold">🦋 立即买入 / 成为股东</a>
+          <button class="btn-outline" onclick="copyText('0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777', '合约地址已复制')">复制官方合约地址</button>
+        </div>
+      </div>
+    </section>
 
     <!-- 机制介绍 -->
     <section id="mechanism">
@@ -1372,6 +1699,41 @@
       requestAnimationFrame(animate);
     }
     animate();
+
+    // ===== 动态倒计时：每天自动减少 =====
+    // 目标时间：2027-01-05 00:00:00（北京时间）
+    // 当前 2026-12-22 起算正好 14 天，之后每天自动递减
+    // 如需修改上币安现货日期，只改下面这一行即可
+    const countdownTarget = new Date('2027-01-05T00:00:00+08:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = countdownTarget - now;
+
+      const daysEl = document.getElementById('countdownDays');
+      const timeEl = document.getElementById('countdownTime');
+      if (!daysEl || !timeEl) return;
+
+      if (diff <= 0) {
+        daysEl.textContent = '0';
+        timeEl.textContent = '已上币安现货';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      daysEl.textContent = days;
+      timeEl.textContent =
+        String(hours).padStart(2, '0') + ':' +
+        String(minutes).padStart(2, '0') + ':' +
+        String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
