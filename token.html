@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080b10"><meta name="description" content="蝴蝶首富发射台 - BSC 统一公平发射平台"><title>代币详情 · 蝴蝶首富发射台</title><link rel="stylesheet" href="/app.css?v=1.1.14"></head><body data-page="token"><div class="ambient"><i></i><i></i><i></i></div><header class="topbar" id="topbar"><a class="brand" href="/"><span class="brand-mark"><b>A</b><em></em></span><span class="brand-copy"><strong>蝴蝶首富发射台</strong><small data-i18n="brandSub">BSC 发射平台</small></span></a><div class="top-actions"><div class="language-picker" id="languagePicker"><button class="lang-switch" id="langSwitch" type="button" aria-haspopup="true" aria-expanded="false"><span class="lang-current-flag">🌍</span><span class="lang-current-label">语言</span><span class="lang-chevron">⌄</span></button><div class="language-menu" id="languageMenu" role="menu"><button type="button" data-lang-option="zh" role="menuitem"><span>🇨🇳</span><b>中文</b></button><button type="button" data-lang-option="en" role="menuitem"><span>🇺🇸</span><b>English</b></button><button type="button" data-lang-option="ja" role="menuitem"><span>🇯🇵</span><b>日本語</b></button><button type="button" data-lang-option="ko" role="menuitem"><span>🇰🇷</span><b>한국어</b></button></div></div><button class="wallet-btn" id="walletBtn" type="button"><span class="wallet-dot"></span><b data-i18n="connectWallet">连接钱包</b></button><button class="menu-toggle" id="menuToggle" type="button" data-i18n-aria="openNavigation" aria-label="打开导航" aria-controls="mainNav" aria-expanded="false"><i></i><i></i><i></i></button></div><nav class="nav" id="mainNav"><a class="" href="/" data-i18n="tokenPlaza">代币广场</a><a class="" href="/create.php" data-i18n="createToken">创建代币</a><a class="" href="/my.html" data-i18n="myTokens">我的代币</a><a class="icon-link telegram-link" href="https://t.me/Trumpcn" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.6 18.4 19c-.24 1.09-.88 1.36-1.78.85l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.02-8.15c.39-.35-.09-.55-.61-.2L6.03 12.71 1.23 11.2c-1.04-.33-1.06-1.04.22-1.54L20.23 2.4c.87-.32 1.63.2 1.37 1.2Z"/></svg><span class="tg-label">Telegram</span></a></nav></header><main class="page-shell">
+<div id="tokenPage" data-address="0x2f133075af7f641cdf86957dde51f1cffe85aaaa">
+  <div class="detail-grid">
+    <section>
+      <div class="panel" id="tokenOverview"><div class="empty skeleton">&nbsp;</div></div>
+
+      <div class="panel chart-panel" style="margin-top:14px">
+        <div class="chart-head">
+          <div>
+            <div class="chart-title-line"><h3 data-i18n="liveChart">实时买卖走势</h3><span class="live-dot" data-i18n="live">实时</span></div>
+            <div class="chart-price-line"><b id="chartLastPrice">—</b><span id="chartChange">—</span></div>
+          </div>
+          <div class="chart-intervals" id="chartIntervals" data-i18n-aria="chartIntervalLabel" aria-label="走势图周期">
+            <button data-interval="1m">1M</button><button data-interval="5m" class="on">5M</button><button data-interval="15m">15M</button><button data-interval="1h">1H</button><button data-interval="4h">4H</button><button data-interval="1d">1D</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chartWrap">
+          <canvas id="priceChart" data-i18n-aria="chartCanvasLabel" aria-label="代币实时价格走势图"></canvas>
+          <div class="chart-empty" id="chartEmpty" data-i18n="chartWaiting">正在读取链上实时价格…</div>
+          <div class="chart-tooltip" id="chartTooltip" hidden></div>
+        </div>
+        <div class="chart-foot">
+          <span><i class="legend-dot buy"></i><span data-i18n="buyPoint">买入成交</span></span>
+          <span><i class="legend-dot sell"></i><span data-i18n="sellPoint">卖出成交</span></span>
+          <small data-i18n="chartAutoRefresh">每 5 秒读取链上实时价格并自动刷新</small>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px"><div class="panel-title"><h3 data-i18n="recentTrades">近期交易</h3><button class="tiny-btn secondary" id="allTxBtn" data-i18n="allTrades">全部交易</button></div><div id="recentTrades" class="recent-list"><div class="empty">—</div></div></div>
+    </section>
+    <aside class="panel"><div class="panel-title"><h3 data-i18n="trade">买卖</h3><small id="tradeState" data-i18n="tradePoolState">发射池</small></div><div class="trade-tabs"><button id="buyTab" class="on" data-mode="buy" data-i18n="buy">买入</button><button id="sellTab" data-mode="sell" data-i18n="sell">卖出</button></div><div class="trade-box"><div class="balance-toolbar"><small id="balanceStatus"></small><button type="button" id="balanceRefreshBtn" class="balance-refresh" data-i18n="refreshBalance">刷新余额</button></div><div class="trade-balances"><div><span id="tokenBalanceLabel" data-i18n="tokenBalanceLabel">代币余额</span><b id="tokenBalance" data-i18n="connectClaim">连接钱包查看</b></div><div><span id="quoteBalanceLabel" data-i18n="poolBalanceLabel">底池币余额</span><b id="quoteBalance" data-i18n="connectClaim">连接钱包查看</b></div></div><div class="amount-box"><label><span id="payAmount" data-i18n="payAmount">支付数量</span><select id="payAsset"></select></label><input id="tradeAmount" type="number" min="0" step="any" placeholder="0.0"></div><div class="trade-meta"><div><span data-i18n="estimatedReceive">预计获得</span><b id="estimateOut">—</b></div><div><span data-i18n="slippage">滑点</span><b><input id="slippage" type="number" min="0.1" max="20" step="0.1" value="1" style="width:45px;background:transparent;border:0;color:#fff">%</b></div></div><button class="primary" id="tradeBtn" style="width:100%" data-i18n="buy">买入</button><div class="security-note" id="tradeHint" data-i18n="tradeHint">发射前通过链上曲线池交易；达到目标后自动迁移至 PancakeSwap V2。</div></div></aside>
+  </div>
+</div>
+<footer class="footer"><div><span class="brand-mini">A</span><b>蝴蝶首富发射台</b><small data-i18n="footerTagline">公平 · 透明 · 链上可验证</small></div><p data-i18n="footerRisk">智能合约公开且非托管。签名前请核对合约地址、金额和交易详情。</p></footer></main><div id="toastRoot" class="toast-root"></div><script src="/app.js?v=1.1.14"></script></body></html>
