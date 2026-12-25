@@ -930,6 +930,11 @@
       50% { filter: drop-shadow(0 0 42px rgba(230,185,76,0.9)); transform: scale(1.03); }
     }
 
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     /* 响应式 */
     @media (max-width: 960px) {
       .hero-grid,
@@ -1017,9 +1022,20 @@
       padding: 0 34px;
     }
 
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    /* 公告内动态倒计时数字 */
+    .announcement-track em.marquee-days {
+      font-style: normal;
+      color: #ffffff;
+      font-size: 1.18em;
+      font-weight: 900;
+      text-shadow: 0 0 16px rgba(255, 215, 0, 0.95), 0 0 30px rgba(230, 185, 76, 0.6);
+    }
+
+    .announcement-track em.marquee-time {
+      font-style: normal;
+      color: #ffe9a8;
+      letter-spacing: 1px;
+      text-shadow: 0 0 12px rgba(230, 185, 76, 0.7);
     }
 
     /* ===== 新增：独立显眼合约横幅 ===== */
@@ -1263,11 +1279,11 @@
         <span class="rivet br"></span>
         <div class="vault-ring"></div>
 
-        <!-- 新增：顶部滚动公告 -->
+        <!-- 新增：顶部滚动公告（含动态倒计时） -->
         <div class="announcement-strip">
           <div class="announcement-track">
-            <span>🔥 蝴蝶首富今天上币安现货倒计时 14 天 · 20 美金上币安现货还有 1000 多倍 · 最后低价位筹码的机会就在现在 · 兄弟们冲 冲 冲！</span>
-            <span>🔥 蝴蝶首富今天上币安现货倒计时 14 天 · 20 美金上币安现货还有 1000 多倍 · 最后低价位筹码的机会就在现在 · 兄弟们冲 冲 冲！</span>
+            <span>🔥 蝴蝶首富今天上币安现货倒计时 <em class="marquee-days">14</em> 天 <em class="marquee-time">00:00:00</em> · 20 美金上币安现货还有 1000 多倍 · 最后低价位筹码的机会就在现在 · 兄弟们冲 冲 冲！</span>
+            <span>🔥 蝴蝶首富今天上币安现货倒计时 <em class="marquee-days">14</em> 天 <em class="marquee-time">00:00:00</em> · 20 美金上币安现货还有 1000 多倍 · 最后低价位筹码的机会就在现在 · 兄弟们冲 冲 冲！</span>
           </div>
         </div>
 
@@ -1358,7 +1374,7 @@
         </div>
         <div class="stat-item">
           <div class="stat-num">7500x</div>
-          <div class="stat-label">火箭社区传奇背书</div>
+          <div class="stat-label">火箭社区大爱资本背书</div>
         </div>
       </div>
     </div>
@@ -1385,8 +1401,10 @@
       <div class="bnb-route-grid">
         <div class="route-card">
           <div class="card-icon">🛣️</div>
+          
+          <h3>第一目标</h3>
           <h3>走 BNB 的路线</h3>
-          <p>蝴蝶首富上币安现货后的路线走的是 <span class="highlight-num">BNB 的路线</span>，以持续回购销毁与极致通缩驱动价值成长，打造属于社区的币安现货传奇。</p>
+          <p>蝴蝶首富上币安现货后的路线走的是 <span class="highlight-num">BNB 的路线</span>，以持续回购销毁与极致通缩驱动价值成长，打造属于社区的币安现货大爱资本。</p>
         </div>
         <div class="route-card">
           <div class="card-icon">💎</div>
@@ -1400,6 +1418,9 @@
         </div>
         <div class="route-card">
           <div class="card-icon">🚀</div>
+          
+          <h3>第二目标</h3>
+          
           <h3>已超越 BNB / ETH 1:1</h3>
           <p>蝴蝶首富价格已经 <span class="highlight-num">超越 BNB 和 ETH 1比1</span>，社区共识持续裂变，目标强上币安现货，让每一位股东共享金库分红。</p>
         </div>
@@ -1489,7 +1510,7 @@
     <section id="backing">
       <div class="section-header">
         <div class="section-tag">COMMUNITY BACKING · 实力背书</div>
-        <h2 class="section-title">传奇团队带队 · 共同打造币安现货</h2>
+        <h2 class="section-title">大爱资本团队带队 · 共同打造币安现货</h2>
       </div>
 
       <div class="backing-box">
@@ -1498,7 +1519,7 @@
             由火箭社区创始人大爱天下带队
           </h3>
           <p style="color:var(--text-muted); font-size:0.96rem;">
-            延续 2024 年 7 个月打造 7500 倍传奇的社区基因，百城联动、万人共识，把“蝴蝶首富”推向更高舞台。
+            延续 2024 年 7 个月打造 7500 倍大爱资本的社区基因，百城联动、万人共识，把“蝴蝶首富”推向更高舞台。
           </p>
           <ul class="backing-list">
             <li><span class="gold-dot"></span><span><strong>100+ 家地推工作室</strong> 线下实体布道与网格推广</span></li>
@@ -1511,7 +1532,7 @@
         <div class="gold-vault-display">
           <div style="font-size:0.8rem; color:var(--text-muted); letter-spacing:2px; margin-bottom:8px;">火箭社区历史战绩</div>
           <div class="big-7500">7500x</div>
-          <div style="color:var(--gold-main); font-size:0.9rem; margin-top:8px;">2024 年 · 7个月传奇纪录</div>
+          <div style="color:var(--gold-main); font-size:0.9rem; margin-top:8px;">2024 年 · 7个月大爱资本纪录</div>
           <div style="margin-top:18px; padding-top:14px; border-top:1px solid rgba(230,185,76,0.2); color:var(--text-main); font-weight:700; font-size:0.92rem;">
             蝴蝶首富 · 万倍之约
           </div>
@@ -1523,7 +1544,7 @@
     <section id="community">
       <div class="section-header">
         <div class="section-tag">OFFICIAL MATRIX · 官方矩阵</div>
-        <h2 class="section-title">加入金库社区 · 获取一手资讯</h2>
+        <h2 class="section-title">加入大爱资本社区 · 获取一手资讯</h2>
         <p class="section-desc">请认准唯一官方合约与社区入口，谨防假冒。</p>
       </div>
 
@@ -1700,7 +1721,7 @@
     }
     animate();
 
-    // ===== 动态倒计时：每天自动减少 =====
+    // ===== 动态倒计时：大数字 + 顶部公告条同步刷新 =====
     // 目标时间：2027-01-05 00:00:00（北京时间）
     // 当前 2026-12-22 起算正好 14 天，之后每天自动递减
     // 如需修改上币安现货日期，只改下面这一行即可
@@ -1712,11 +1733,14 @@
 
       const daysEl = document.getElementById('countdownDays');
       const timeEl = document.getElementById('countdownTime');
-      if (!daysEl || !timeEl) return;
+      const marqueeDays = document.querySelectorAll('.marquee-days');
+      const marqueeTime = document.querySelectorAll('.marquee-time');
 
       if (diff <= 0) {
-        daysEl.textContent = '0';
-        timeEl.textContent = '已上币安现货';
+        if (daysEl) daysEl.textContent = '0';
+        if (timeEl) timeEl.textContent = '已上币安现货';
+        marqueeDays.forEach(el => el.textContent = '0');
+        marqueeTime.forEach(el => el.textContent = '已上币安现货');
         return;
       }
 
@@ -1725,11 +1749,16 @@
       const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-      daysEl.textContent = days;
-      timeEl.textContent =
-        String(hours).padStart(2, '0') + ':' +
-        String(minutes).padStart(2, '0') + ':' +
-        String(seconds).padStart(2, '0');
+      const hh = String(hours).padStart(2, '0');
+      const mm = String(minutes).padStart(2, '0');
+      const ss = String(seconds).padStart(2, '0');
+      const timeStr = hh + ':' + mm + ':' + ss;
+
+      if (daysEl) daysEl.textContent = days;
+      if (timeEl) timeEl.textContent = timeStr;
+
+      marqueeDays.forEach(el => el.textContent = days);
+      marqueeTime.forEach(el => el.textContent = timeStr);
     }
 
     updateCountdown();
